@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 :root {
   /* Brand Colors */
@@ -65,9 +64,19 @@ body {
 /* ================================
    SCROLLBAR
 ================================ */
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: var(--cream-100); }
-::-webkit-scrollbar-thumb { background: var(--green-700); border-radius: 3px; }
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream-100);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--green-700);
+  border-radius: 3px;
+}
 
 /* ================================
    BUTTONS
@@ -93,6 +102,7 @@ body {
   color: #ffffff;
   border-color: var(--green-800);
 }
+
 .btn-primary:hover {
   background: var(--green-700);
   border-color: var(--green-700);
@@ -105,6 +115,7 @@ body {
   color: var(--green-800);
   border-color: var(--green-800);
 }
+
 .btn-outline:hover {
   background: var(--green-800);
   color: #ffffff;
@@ -116,10 +127,11 @@ body {
   color: var(--green-900);
   border-color: #ffffff;
 }
+
 .btn-white:hover {
   background: var(--cream-100);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .btn-ghost {
@@ -127,6 +139,7 @@ body {
   color: var(--stone-700);
   border-color: transparent;
 }
+
 .btn-ghost:hover {
   background: var(--cream-100);
   color: var(--stone-900);
@@ -155,7 +168,7 @@ body {
 }
 
 .card-hover:hover {
-  box-shadow: 0 8px 24px var(--shadow-color), 0 2px 8px rgba(0,0,0,0.06);
+  box-shadow: 0 8px 24px var(--shadow-color), 0 2px 8px rgba(0, 0, 0, 0.06);
   transform: translateY(-3px);
   border-color: var(--green-300, #86efac);
 }
@@ -178,12 +191,35 @@ body {
   font-weight: 600;
 }
 
-.badge-green { background: var(--green-100); color: var(--green-800); }
-.badge-gray { background: var(--stone-100); color: var(--stone-700); }
-.badge-gold { background: #fef3c7; color: #92400e; }
-.badge-basic { background: #f5f5f4; color: var(--stone-700); }
-.badge-intermediate { background: var(--green-100); color: var(--green-800); }
-.badge-premium { background: #fef3c7; color: #92400e; }
+.badge-green {
+  background: var(--green-100);
+  color: var(--green-800);
+}
+
+.badge-gray {
+  background: var(--stone-100);
+  color: var(--stone-700);
+}
+
+.badge-gold {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge-basic {
+  background: #f5f5f4;
+  color: var(--stone-700);
+}
+
+.badge-intermediate {
+  background: var(--green-100);
+  color: var(--green-800);
+}
+
+.badge-premium {
+  background: #fef3c7;
+  color: #92400e;
+}
 
 /* ================================
    FORM INPUTS
@@ -206,7 +242,9 @@ body {
   box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
 }
 
-.input::placeholder { color: var(--muted); }
+.input::placeholder {
+  color: var(--muted);
+}
 
 .label {
   display: block;
@@ -219,10 +257,23 @@ body {
 /* ================================
    SECTION SPACING
 ================================ */
-.section { padding: 4rem 1.5rem; }
-.section-sm { padding: 2.5rem 1.5rem; }
-.container { max-width: 1200px; margin: 0 auto; }
-.container-sm { max-width: 720px; margin: 0 auto; }
+.section {
+  padding: 4rem 1.5rem;
+}
+
+.section-sm {
+  padding: 2.5rem 1.5rem;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.container-sm {
+  max-width: 720px;
+  margin: 0 auto;
+}
 
 /* ================================
    HERO
@@ -233,8 +284,8 @@ body {
 
 .hero-pattern {
   background-image:
-    radial-gradient(circle at 20% 50%, rgba(34,197,94,0.06) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(34,197,94,0.04) 0%, transparent 40%);
+    radial-gradient(circle at 20% 50%, rgba(34, 197, 94, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(34, 197, 94, 0.04) 0%, transparent 40%);
 }
 
 /* ================================
@@ -292,16 +343,32 @@ body {
    ANIMATIONS
 ================================ */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes pulse-green {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
 }
 
-.animate-fade-in { animation: fadeIn 0.4s ease forwards; }
+.animate-fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
 
 /* ================================
    UTILITIES
@@ -340,11 +407,18 @@ body {
 }
 
 @keyframes skeleton-shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
 }
 
-.stars { color: #f59e0b; }
+.stars {
+  color: #f59e0b;
+}
 
 /* Sidebar */
 .sidebar {
@@ -361,7 +435,7 @@ body {
   gap: 0.75rem;
   padding: 0.625rem 0.75rem;
   border-radius: 0.5rem;
-  color: rgba(255,255,255,0.7);
+  color: rgba(255, 255, 255, 0.7);
   font-size: 0.9rem;
   font-weight: 500;
   transition: all 0.2s ease;
@@ -373,8 +447,9 @@ body {
   text-align: left;
 }
 
-.sidebar-link:hover, .sidebar-link.active {
-  background: rgba(255,255,255,0.12);
+.sidebar-link:hover,
+.sidebar-link.active {
+  background: rgba(255, 255, 255, 0.12);
   color: #ffffff;
 }
 
@@ -398,12 +473,12 @@ body {
 
 .plan-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
 }
 
 .plan-card.popular {
   border-color: var(--green-600);
-  box-shadow: 0 0 0 3px rgba(22,163,74,0.15);
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
 }
 
 .plan-price {
@@ -447,5 +522,10 @@ body {
   color: var(--stone-900);
 }
 
-.table tr:last-child td { border-bottom: none; }
-.table tbody tr:hover { background: var(--cream-50); }
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr:hover {
+  background: var(--cream-50);
+}

@@ -8,11 +8,14 @@ export type CreateBusinessDto = {
   address: string;
   city: string;
   province: string;
-  phoneNumber?: string;
-  email?: string;
+  phone: string;
+  email: string;
   websiteUrl?: string;
   instagramUrl?: string;
   facebookUrl?: string;
+  categoryId: string;
+  cipcRegistrationNumber?: string;
+  subscriptionTier?: string;
 };
 
 export type BusinessResponseDto = {

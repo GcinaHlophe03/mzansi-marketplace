@@ -12,8 +12,9 @@ export function useCategories() {
     async function loadCategories() {
       try {
         const data = await getCategories();
-        setCategories(data);
+        setCategories(Array.isArray(data) ? data : []);
       } catch {
+        setCategories([]);
         setError("Failed to load categories.");
       } finally {
         setLoading(false);
