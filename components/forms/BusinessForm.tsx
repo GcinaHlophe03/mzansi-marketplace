@@ -11,6 +11,14 @@ export default function BusinessForm({ onSuccess }: BusinessFormProps) {
   const [form, setForm] = useState({
     name: "",
     description: "",
+    address: "",
+    city: "",
+    province: "",
+    phoneNumber: "",
+    email: "",
+    websiteUrl: "",
+    instagramUrl: "",
+    facebookUrl: "",
   });
 
   const [loading, setLoading] = useState(false);
@@ -26,7 +34,18 @@ export default function BusinessForm({ onSuccess }: BusinessFormProps) {
     try {
       const result = await createBusiness(form);
       setSuccessMessage("Business created successfully.");
-      setForm({ name: "", description: "" });
+      setForm({
+        name: "",
+        description: "",
+        address: "",
+        city: "",
+        province: "",
+        phoneNumber: "",
+        email: "",
+        websiteUrl: "",
+        instagramUrl: "",
+        facebookUrl: ""
+      });
 
       onSuccess?.(result);
     } catch {
@@ -60,6 +79,102 @@ export default function BusinessForm({ onSuccess }: BusinessFormProps) {
             setForm((prev) => ({ ...prev, description: e.target.value }))
           }
           placeholder="Describe the business"
+        />
+      </div>
+      <div>
+        <label className="block mb-2 font-medium">Business Address</label>
+        <input
+          type="text"
+          className="w-full border rounded p-3"
+          value={form.address}
+          onChange={(e) =>
+            setForm((prev) => ({ ...prev, address: e.target.value }))
+          }
+          placeholder="Enter business address"
+        />
+      </div>
+      <div>
+        <label className="block mb-2 font-medium">City</label>
+        <input
+          type="text"
+          className="w-full border rounded p-3"
+          value={form.city}
+          onChange={(e) =>
+            setForm((prev) => ({ ...prev, city: e.target.value }))
+          }
+          placeholder="Enter city"
+        />
+      </div>
+      <div>
+        <label className="block mb-2 font-medium">Province</label>
+        <input
+          type="text"
+          className="w-full border rounded p-3"
+          value={form.province}
+          onChange={(e) =>
+            setForm((prev) => ({ ...prev, province: e.target.value }))
+          }
+          placeholder="Enter province"
+        />
+      </div>
+      <div>
+        <label className="block mb-2 font-medium">Phone Number</label>
+        <input
+          type="text"
+          className="w-full border rounded p-3"
+          value={form.phoneNumber}
+          onChange={(e) =>
+            setForm((prev) => ({ ...prev, phoneNumber: e.target.value }))
+          }
+          placeholder="Enter phone number"
+        />
+      </div>
+      <div>
+        <label className="block mb-2 font-medium">Business Email</label>
+        <input
+          type="text"
+          className="w-full border rounded p-3"
+          value={form.email}
+          onChange={(e) =>
+            setForm((prev) => ({ ...prev, email: e.target.value }))
+          }
+          placeholder="Enter business email"
+        />
+      </div>
+      <div>
+        <label className="block mb-2 font-medium">Business Website URL</label>
+        <input
+          type="text"
+          className="w-full border rounded p-3"
+          value={form.websiteUrl}
+          onChange={(e) =>
+            setForm((prev) => ({ ...prev, websiteUrl: e.target.value }))
+          }
+          placeholder="Enter business website URL (Optional)"
+        />
+      </div>
+      <div>
+        <label className="block mb-2 font-medium">Instagram URL</label>
+        <input
+          type="text"
+          className="w-full border rounded p-3"
+          value={form.instagramUrl}
+          onChange={(e) =>
+            setForm((prev) => ({ ...prev, instagramUrl: e.target.value }))
+          }
+          placeholder="Enter Instagram URL (Optional)"
+        />
+      </div>
+      <div>
+        <label className="block mb-2 font-medium">Facebook URL</label>
+        <input
+          type="text"
+          className="w-full border rounded p-3"
+          value={form.facebookUrl}
+          onChange={(e) =>
+            setForm((prev) => ({ ...prev, facebookUrl: e.target.value }))
+          }
+          placeholder="Enter Facebook URL (Optional)"
         />
       </div>
 

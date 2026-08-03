@@ -1,9 +1,18 @@
 import { apiClient } from "./apiClient";
 import { getStoredAuth } from "./authService";
+import type { ApiResponse } from "@/types/api";
 
 export type CreateBusinessDto = {
   name: string;
   description: string;
+  address: string;
+  city: string;
+  province: string;
+  phoneNumber?: string;
+  email?: string;
+  websiteUrl?: string;
+  instagramUrl?: string;
+  facebookUrl?: string;
 };
 
 export type BusinessResponseDto = {
@@ -11,6 +20,14 @@ export type BusinessResponseDto = {
   name: string;
   description: string;
   ownerId: string;
+  address: string;
+  city: string;
+  province: string;
+  phoneNumber?: string;
+  email?: string;
+  websiteUrl?: string;
+  instagramUrl?: string;
+  facebookUrl?: string;
 };
 
 export async function createBusiness(
@@ -22,24 +39,42 @@ export async function createBusiness(
     throw new Error("Not authenticated");
   }
 
-  return apiClient<BusinessResponseDto>(
-    "/Business",
-    {
-      method: "POST",
-      body: JSON.stringify(data),
-    },
-    auth.token
-  );
+  const response =
+    await apiClient<ApiResponse<BusinessResponseDto>>(
+      "/Business",
+      {
+        method: "POST",
+        body: JSON.stringify(data),
+      },
+      auth.token
+    );
+
+  return response.data;
 }
 
 export async function getBusinesses(): Promise<BusinessResponseDto[]> {
-  return apiClient<BusinessResponseDto[]>("/Business", {
-    method: "GET",
-  });
+  const response =
+    await apiClient<ApiResponse<BusinessResponseDto[]>>(
+      "/Business",
+      {
+        method: "GET",
+      }
+    );
+
+  return response.data;
 }
 
-export async function getBusinessById(id: string): Promise<BusinessResponseDto> {
-  return apiClient<BusinessResponseDto>(`/Business/${id}`, {
-    method: "GET",
-  });
+export async function getBusinessById(
+  id: string
+): Promise<BusinessResponseDto> {
+
+  const response =
+    await apiClient<ApiResponse<BusinessResponseDto>>(
+      `/Business/${id}`,
+      {
+        method: "GET",
+      }
+    );
+
+  return response.data;
 }
