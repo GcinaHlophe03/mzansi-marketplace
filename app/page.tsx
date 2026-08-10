@@ -94,7 +94,7 @@ export default function HomePage() {
     <main>
       {/* ========= HERO ========= */}
       <section
-        className="hero-gradient hero-pattern"
+        className="hero-gradient"
         style={{ padding: "5rem 1.5rem 4rem", position: "relative", overflow: "hidden" }}
       >
         {/* Decorative circles */}

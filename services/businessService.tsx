@@ -18,6 +18,23 @@ export type CreateBusinessDto = {
   subscriptionTier?: string;
 };
 
+export type UpdateBusinessDto = {
+  name: string;
+  description: string;
+  address: string;
+  city: string;
+  province: string;
+  phone: string;
+  email: string;
+  websiteUrl?: string;
+  instagramUrl?: string;
+  facebookUrl?: string;
+  categoryId?: string;
+  bannerImageUrl?: string;
+  themeColor?: string;
+  logoUrl?: string;
+};
+
 export type BusinessResponseDto = {
   id: string;
   name: string;
@@ -78,6 +95,27 @@ export async function getBusinessById(
         method: "GET",
       }
     );
+
+  return response.data;
+}
+
+export async function updateBusiness(
+  id: string,
+  data: UpdateBusinessDto
+): Promise<BusinessResponseDto> {
+  const auth = getStoredAuth();
+  if (!auth?.token) {
+    throw new Error("Not authenticated");
+  }
+
+  const response = await apiClient<ApiResponse<BusinessResponseDto>>(
+    `/Business/${id}`,
+    {
+      method: "PUT",
+      body: JSON.stringify(data),
+    },
+    auth.token
+  );
 
   return response.data;
 }

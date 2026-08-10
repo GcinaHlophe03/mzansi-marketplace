@@ -30,62 +30,112 @@ export default function BusinessesPage() {
   );
 
   return (
-    <main className="container section">
-      <div style={{ marginBottom: '2rem', textAlign: 'center' }}>
-        <h1 style={{ fontSize: '2.5rem', fontWeight: 800, color: 'var(--green-950)' }}>
-          Explore South African Businesses 🇿🇦
-        </h1>
-        <p style={{ color: 'var(--stone-500)', marginTop: '0.5rem' }}>
-          Discover trusted local service providers, stores, accountants, handymen, and artisans.
-        </p>
-      </div>
-
-      <div style={{ maxWidth: '600px', margin: '0 auto 2.5rem' }}>
-        <input
-          type="text"
-          placeholder="Search by business name, service, or city (e.g. Durban, Plumber)..."
-          className="input"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-      </div>
-
-      {loading ? (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1.5rem' }}>
-          {Array(6).fill(0).map((_, i) => (
-            <div key={i} className="skeleton" style={{ height: '220px' }} />
-          ))}
-        </div>
-      ) : filtered.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: '3rem', color: 'var(--stone-500)' }}>
-          <p style={{ fontSize: '1.2rem' }}>No businesses found matching &quot;{search}&quot;.</p>
-        </div>
-      ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1.5rem' }}>
-          {filtered.map((b) => (
-            <div key={b.id} className="card card-hover" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-              <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem' }}>
-                  <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--stone-900)' }}>{b.name}</h3>
-                  {(b as any).isVerified && <span className="badge badge-green">✓ Verified</span>}
-                </div>
-                <p style={{ fontSize: '0.875rem', color: 'var(--stone-500)', lineHeight: '1.5', marginBottom: '1rem' }}>
-                  {b.description || 'Proud South African local business enterprise.'}
-                </p>
-              </div>
-
-              <div>
-                <div style={{ fontSize: '0.8rem', color: 'var(--stone-500)', marginBottom: '1rem' }}>
-                  📍 {[b.city, b.province].filter(Boolean).join(', ') || 'South Africa'}
-                </div>
-                <Link href={`/business/${b.id}`} className="btn btn-primary btn-sm" style={{ width: '100%' }}>
-                  View Full Profile & Services →
-                </Link>
-              </div>
+    <main className="min-h-screen hero-pattern">
+      {/* Hero Section */}
+      <section className="hero-gradient text-white pt-24 pb-16 px-4">
+        <div className="container-sm text-center">
+          <h1 className="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight">
+            Explore South African Businesses
+          </h1>
+          <p className="text-green-100 text-lg md:text-xl mb-8 max-w-2xl mx-auto">
+            Discover trusted local service providers, stores, accountants, handymen, and artisans near you.
+          </p>
+          
+          <div className="relative max-w-2xl mx-auto shadow-2xl rounded-2xl overflow-hidden">
+            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+              <svg className="h-6 w-6 text-stone-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
             </div>
-          ))}
+            <input
+              type="text"
+              placeholder="Search by business name, service, or city (e.g. Durban, Plumber)..."
+              className="w-full pl-12 pr-4 py-4 text-stone-900 border-none outline-none text-lg bg-white bg-opacity-95 backdrop-blur-sm placeholder-stone-400 focus:bg-white transition-colors"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
         </div>
-      )}
+      </section>
+
+      {/* Directory Section */}
+      <section className="section bg-background">
+        <div className="container">
+          {loading ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {Array(6).fill(0).map((_, i) => (
+                <div key={i} className="skeleton h-[280px] rounded-2xl shadow-sm border border-border" />
+              ))}
+            </div>
+          ) : filtered.length === 0 ? (
+            <div className="text-center py-24 px-4 bg-white rounded-3xl border border-border shadow-sm">
+              <div className="inline-flex items-center justify-center w-16 h-16 bg-stone-100 text-stone-400 rounded-full mb-4">
+                <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <h2 className="text-2xl font-bold text-stone-900 mb-2">No businesses found</h2>
+              <p className="text-stone-500">We couldn't find anything matching &quot;{search}&quot;. Try adjusting your search.</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {filtered.map((b: any) => (
+                <div key={b.id} className={`card card-hover flex flex-col h-full bg-white relative overflow-hidden group ${b.isFeatured ? 'ring-2 ring-green-500 ring-offset-2' : ''}`}>
+                  {b.isFeatured && (
+                    <div className="absolute top-0 right-0 bg-gradient-to-r from-amber-400 to-orange-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg shadow-sm z-10">
+                      FEATURED
+                    </div>
+                  )}
+                  
+                  <div className="flex-grow">
+                    <div className="flex justify-between items-start mb-3">
+                      <div>
+                        <h3 className="text-xl font-bold text-stone-900 group-hover:text-green-700 transition-colors line-clamp-1">{b.name}</h3>
+                        <div className="flex items-center gap-1 mt-1">
+                          <span className="text-stone-500 text-sm flex items-center gap-1">
+                            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            {[b.city, b.province].filter(Boolean).join(', ') || 'South Africa'}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex flex-wrap gap-2 mb-4">
+                      {b.isVerified && (
+                        <span className="badge bg-green-50 text-green-700 border border-green-200">
+                          <svg className="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                            <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                          </svg>
+                          Verified
+                        </span>
+                      )}
+                      <span className="badge badge-gray flex items-center">
+                        <span className="text-yellow-500 mr-1">★</span> {b.rating > 0 ? b.rating.toFixed(1) : 'New'}
+                      </span>
+                    </div>
+
+                    <p className="text-stone-600 text-sm line-clamp-3 mb-6">
+                      {b.description || 'A proudly South African local business enterprise. Click to view more details about the services and products offered.'}
+                    </p>
+                  </div>
+                  
+                  <div className="mt-auto pt-4 border-t border-stone-100">
+                    <Link href={`/business/${b.id}`} className="btn w-full bg-stone-50 hover:bg-green-50 text-green-800 border border-stone-200 hover:border-green-200 justify-between group-hover:bg-green-600 group-hover:text-white group-hover:border-green-600 transition-all">
+                      <span>View Profile</span>
+                      <svg className="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                      </svg>
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
     </main>
   );
 }
