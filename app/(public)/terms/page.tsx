@@ -26,7 +26,7 @@ export default function TermsPage() {
 
             <section>
               <h2 className="text-2xl font-bold text-stone-900 mb-4">4. Payments and Subscriptions</h2>
-              <p>All payments are processed securely via Yoco. Subscription fees are non-refundable unless required by law. You may cancel your subscription at any time.</p>
+              <p>All payments are processed securely via Payfast. Subscription fees are non-refundable unless required by law. Platform commission of 8% is applied on applicable transactions. You may cancel your subscription at any time.</p>
             </section>
 
             <section>

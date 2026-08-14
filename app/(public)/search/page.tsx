@@ -34,20 +34,16 @@ function SearchResults() {
       const q = query.toLowerCase();
       matchesQuery = 
         b.name.toLowerCase().includes(q) || 
-        (b.description && b.description.toLowerCase().includes(q)) ||
-        (b.city && b.city.toLowerCase().includes(q));
+        Boolean(b.description?.toLowerCase().includes(q)) ||
+        Boolean(b.city?.toLowerCase().includes(q));
     }
     
-    // Fallback if category doesn't have an exact match in business DTO currently,
-    // assuming business has a category name (or we just filter naively by description/name for now)
-    // A robust backend would support ?categoryId=...
     let matchesCategory = true;
     if (categoryFilter) {
       const cat = categoryFilter.toLowerCase();
-      // Temporarily doing text search on business name/desc for category as we don't have categoryName in BusinessResponseDto
       matchesCategory = 
         b.name.toLowerCase().includes(cat) || 
-        (b.description && b.description.toLowerCase().includes(cat));
+        Boolean(b.description?.toLowerCase().includes(cat));
     }
 
     return matchesQuery && matchesCategory;

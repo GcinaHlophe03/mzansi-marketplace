@@ -21,7 +21,7 @@ export default function PrivacyPage() {
 
             <section>
               <h2 className="text-2xl font-bold text-stone-900 mb-4">3. Data Sharing and Security</h2>
-              <p>We do not sell your personal data. We share information only with trusted third parties (like Yoco for payments) necessary to operate our platform. We use industry-standard security measures to protect your data.</p>
+              <p>We do not sell your personal data. We share information only with trusted third parties (like Payfast for secure payment processing) necessary to operate our platform. We use industry-standard security measures to protect your data.</p>
             </section>
 
             <section>

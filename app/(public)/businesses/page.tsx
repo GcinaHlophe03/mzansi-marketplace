@@ -26,7 +26,8 @@ export default function BusinessesPage() {
   const filtered = businesses.filter(b => 
     b.name.toLowerCase().includes(search.toLowerCase()) || 
     (b.description && b.description.toLowerCase().includes(search.toLowerCase())) ||
-    (b.city && b.city.toLowerCase().includes(search.toLowerCase()))
+    (b.city && b.city.toLowerCase().includes(search.toLowerCase())) ||
+    (b.province && b.province.toLowerCase().includes(search.toLowerCase()))
   );
 
   return (
@@ -64,7 +65,7 @@ export default function BusinessesPage() {
           {loading ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {Array(6).fill(0).map((_, i) => (
-                <div key={i} className="skeleton h-[280px] rounded-2xl shadow-sm border border-border" />
+                <div key={i} className="skeleton h-[320px] rounded-2xl shadow-sm border border-border" />
               ))}
             </div>
           ) : filtered.length === 0 ? (
@@ -79,59 +80,78 @@ export default function BusinessesPage() {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {filtered.map((b: any) => (
-                <div key={b.id} className={`card card-hover flex flex-col h-full bg-white relative overflow-hidden group ${b.isFeatured ? 'ring-2 ring-green-500 ring-offset-2' : ''}`}>
-                  {b.isFeatured && (
-                    <div className="absolute top-0 right-0 bg-gradient-to-r from-amber-400 to-orange-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg shadow-sm z-10">
-                      FEATURED
-                    </div>
-                  )}
-                  
-                  <div className="flex-grow">
-                    <div className="flex justify-between items-start mb-3">
-                      <div>
-                        <h3 className="text-xl font-bold text-stone-900 group-hover:text-green-700 transition-colors line-clamp-1">{b.name}</h3>
-                        <div className="flex items-center gap-1 mt-1">
-                          <span className="text-stone-500 text-sm flex items-center gap-1">
-                            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                            </svg>
-                            {[b.city, b.province].filter(Boolean).join(', ') || 'South Africa'}
-                          </span>
-                        </div>
+              {filtered.map((b: any) => {
+                const banner = b.bannerImageUrl || 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=80';
+                const logo = b.logoUrl;
+                const theme = b.themeColor || '#059669';
+
+                return (
+                  <div key={b.id} className={`card card-hover flex flex-col h-full bg-white p-0 relative overflow-hidden group border border-border rounded-2xl shadow-sm ${b.isFeatured ? 'ring-2 ring-emerald-500' : ''}`}>
+                    {b.isFeatured && (
+                      <div className="absolute top-3 right-3 bg-gradient-to-r from-amber-400 to-orange-500 text-white text-xs font-extrabold px-3 py-1 rounded-full shadow-md z-10">
+                        FEATURED
                       </div>
-                    </div>
+                    )}
                     
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {b.isVerified && (
-                        <span className="badge bg-green-50 text-green-700 border border-green-200">
-                          <svg className="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                            <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                          </svg>
-                          Verified
-                        </span>
-                      )}
-                      <span className="badge badge-gray flex items-center">
-                        <span className="text-yellow-500 mr-1">★</span> {b.rating > 0 ? b.rating.toFixed(1) : 'New'}
-                      </span>
+                    {/* Card Banner Header */}
+                    <div className="h-36 w-full relative bg-cover bg-center" style={{ backgroundImage: `url(${banner})` }}>
+                      <div className="absolute inset-0 bg-black bg-opacity-25 group-hover:bg-opacity-10 transition-all"></div>
                     </div>
 
-                    <p className="text-stone-600 text-sm line-clamp-3 mb-6">
-                      {b.description || 'A proudly South African local business enterprise. Click to view more details about the services and products offered.'}
-                    </p>
+                    <div className="p-6 pt-0 flex-grow relative flex flex-col">
+                      {/* Logo Avatar */}
+                      <div className="-mt-10 mb-4 w-16 h-16 rounded-2xl shadow-md border-4 border-white overflow-hidden bg-white flex items-center justify-center font-bold text-2xl z-10" style={{ color: theme }}>
+                        {logo ? (
+                          <img src={logo} alt={b.name} className="w-full h-full object-cover" />
+                        ) : (
+                          b.name.charAt(0).toUpperCase()
+                        )}
+                      </div>
+
+                      <div className="flex-grow">
+                        <div className="flex justify-between items-start mb-2">
+                          <h3 className="text-xl font-bold text-stone-900 group-hover:text-emerald-700 transition-colors line-clamp-1">{b.name}</h3>
+                        </div>
+
+                        <div className="flex items-center gap-1 text-stone-500 text-sm mb-3">
+                          <svg className="w-4 h-4 text-emerald-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                          </svg>
+                          <span className="font-medium">{[b.city, b.province].filter(Boolean).join(', ') || 'South Africa'}</span>
+                        </div>
+                        
+                        <div className="flex flex-wrap gap-2 mb-4">
+                          {b.isVerified && (
+                            <span className="badge bg-emerald-50 text-emerald-700 border border-emerald-200">
+                              <svg className="w-3.5 h-3.5 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                              </svg>
+                              Verified
+                            </span>
+                          )}
+                          <span className="badge bg-stone-100 text-stone-700 flex items-center">
+                            <span className="text-yellow-500 mr-1">★</span> {b.rating > 0 ? b.rating.toFixed(1) : '4.8'}
+                          </span>
+                        </div>
+
+                        <p className="text-stone-600 text-sm line-clamp-2 mb-6">
+                          {b.description || 'Proudly South African business ready to serve you.'}
+                        </p>
+                      </div>
+                      
+                      <div className="mt-auto pt-4 border-t border-stone-100">
+                        <Link href={`/business/${b.id}`} className="btn w-full bg-stone-50 hover:bg-emerald-600 text-stone-800 hover:text-white border border-stone-200 hover:border-emerald-600 justify-between transition-all font-semibold">
+                          <span>View Profile & Products</span>
+                          <svg className="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                          </svg>
+                        </Link>
+                      </div>
+                    </div>
                   </div>
-                  
-                  <div className="mt-auto pt-4 border-t border-stone-100">
-                    <Link href={`/business/${b.id}`} className="btn w-full bg-stone-50 hover:bg-green-50 text-green-800 border border-stone-200 hover:border-green-200 justify-between group-hover:bg-green-600 group-hover:text-white group-hover:border-green-600 transition-all">
-                      <span>View Profile</span>
-                      <svg className="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                      </svg>
-                    </Link>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>

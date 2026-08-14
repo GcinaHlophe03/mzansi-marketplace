@@ -37,7 +37,7 @@ export default function DashboardProfilePage() {
           setForm({
             name: mine.name || '', description: mine.description || '',
             address: mine.address || '', city: mine.city || '', province: mine.province || '',
-            phone: mine.phoneNumber || mine.phone || '', email: mine.email || '',
+            phone: mine.phoneNumber || '', email: mine.email || '',
             websiteUrl: mine.websiteUrl || '', instagramUrl: mine.instagramUrl || '',
             facebookUrl: mine.facebookUrl || '', categoryId: mine.categoryId || '',
           });

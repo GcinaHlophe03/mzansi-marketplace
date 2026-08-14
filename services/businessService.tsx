@@ -48,6 +48,14 @@ export type BusinessResponseDto = {
   websiteUrl?: string;
   instagramUrl?: string;
   facebookUrl?: string;
+  categoryId?: string;
+  subscriptionTier?: string;
+  isVerified?: boolean;
+  cipcRegistrationNumber?: string;
+  verificationStatus?: string;
+  bannerImageUrl?: string;
+  themeColor?: string;
+  logoUrl?: string;
 };
 
 export async function createBusiness(
