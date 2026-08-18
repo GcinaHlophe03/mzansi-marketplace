@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
 import Navbar from "@/components/layout/Navbar/Navbar";
+import Link from "next/link";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -27,7 +28,7 @@ export default function RootLayout({
             style={{
               background: "var(--green-950)",
               color: "rgba(255,255,255,0.7)",
-              padding: "3rem 1.5rem 2rem",
+              padding: "3.5rem 1.5rem 2rem",
               marginTop: "auto",
             }}
           >
@@ -36,8 +37,8 @@ export default function RootLayout({
                 style={{
                   display: "grid",
                   gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-                  gap: "2rem",
-                  paddingBottom: "2rem",
+                  gap: "2.5rem",
+                  paddingBottom: "2.5rem",
                   borderBottom: "1px solid rgba(255,255,255,0.1)",
                 }}
               >
@@ -70,22 +71,17 @@ export default function RootLayout({
                     Explore
                   </h4>
                   <div
-                    style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}
+                    style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}
                   >
-                    {["Businesses", "Categories", "Search", "Pricing"].map((link) => (
-                      <a
-                        key={link}
-                        href={`/${link.toLowerCase()}`}
-                        style={{
-                          color: "rgba(255,255,255,0.6)",
-                          textDecoration: "none",
-                          fontSize: "0.875rem",
-                          transition: "color 0.2s",
-                        }}
-                      >
-                        {link}
-                      </a>
-                    ))}
+                    <Link href="/businesses" style={{ color: "rgba(255,255,255,0.6)", textDecoration: "none", fontSize: "0.875rem" }}>
+                      Browse Businesses
+                    </Link>
+                    <Link href="/categories" style={{ color: "rgba(255,255,255,0.6)", textDecoration: "none", fontSize: "0.875rem" }}>
+                      Categories
+                    </Link>
+                    <Link href="/featured" style={{ color: "rgba(255,255,255,0.6)", textDecoration: "none", fontSize: "0.875rem" }}>
+                      Featured Spots
+                    </Link>
                   </div>
                 </div>
 
@@ -101,25 +97,14 @@ export default function RootLayout({
                     Business Owners
                   </h4>
                   <div
-                    style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}
+                    style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}
                   >
-                    {[
-                      "List Your Business",
-                      "Pricing Plans",
-                      "Business Dashboard",
-                    ].map((link) => (
-                      <a
-                        key={link}
-                        href="/register"
-                        style={{
-                          color: "rgba(255,255,255,0.6)",
-                          textDecoration: "none",
-                          fontSize: "0.875rem",
-                        }}
-                      >
-                        {link}
-                      </a>
-                    ))}
+                    <Link href="/register" style={{ color: "rgba(255,255,255,0.6)", textDecoration: "none", fontSize: "0.875rem" }}>
+                      List Your Business
+                    </Link>
+                    <Link href="/dashboard" style={{ color: "rgba(255,255,255,0.6)", textDecoration: "none", fontSize: "0.875rem" }}>
+                      Vendor Dashboard
+                    </Link>
                   </div>
                 </div>
 
@@ -132,15 +117,18 @@ export default function RootLayout({
                       fontSize: "0.9rem",
                     }}
                   >
-                    Contact
+                    Legal & Policy
                   </h4>
-                  <p style={{ fontSize: "0.875rem", lineHeight: "1.7" }}>
-                    info@mzansimarketplace.co.za
-                    <br />
-                    +27 (0) 11 000 0000
-                    <br />
-                    Johannesburg, South Africa
-                  </p>
+                  <div
+                    style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}
+                  >
+                    <Link href="/terms" style={{ color: "rgba(255,255,255,0.6)", textDecoration: "none", fontSize: "0.875rem" }}>
+                      Terms & Conditions
+                    </Link>
+                    <Link href="/privacy" style={{ color: "rgba(255,255,255,0.6)", textDecoration: "none", fontSize: "0.875rem" }}>
+                      Privacy Policy (POPIA)
+                    </Link>
+                  </div>
                 </div>
               </div>
 

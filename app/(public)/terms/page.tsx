@@ -1,44 +1,59 @@
-import React from 'react';
+"use client";
+
+import React from "react";
+import Link from "next/link";
 
 export default function TermsPage() {
   return (
-    <main className="min-h-screen bg-background py-16">
-      <div className="container max-w-4xl">
-        <div className="card bg-white shadow-lg p-8 md:p-12 prose prose-stone max-w-none">
-          <h1 className="text-4xl font-extrabold text-stone-900 mb-6">Terms and Conditions</h1>
-          <p className="text-stone-500 mb-8">Last updated: {new Date().toLocaleDateString()}</p>
-          
-          <div className="space-y-6 text-stone-700 leading-relaxed">
-            <section>
-              <h2 className="text-2xl font-bold text-stone-900 mb-4">1. Introduction</h2>
-              <p>Welcome to MzansiMarketplace. By accessing our platform, you agree to these Terms and Conditions. If you do not agree with any part of these terms, please do not use our services.</p>
-            </section>
+    <main className="min-h-screen bg-background py-16 px-4">
+      <div className="container max-w-4xl mx-auto bg-white p-8 md:p-12 rounded-3xl border border-stone-200 shadow-sm">
+        <h1 className="text-3xl md:text-4xl font-extrabold text-stone-900 mb-4">Terms & Conditions</h1>
+        <p className="text-sm text-stone-500 mb-8">Last updated: August 2026</p>
 
-            <section>
-              <h2 className="text-2xl font-bold text-stone-900 mb-4">2. User Accounts</h2>
-              <p>When you create an account, you must provide accurate information. You are responsible for safeguarding your password and for all activities that occur under your account.</p>
-            </section>
+        <div className="space-y-6 text-stone-700 leading-relaxed text-sm md:text-base">
+          <section>
+            <h2 className="text-xl font-bold text-stone-900 mb-2">1. Introduction</h2>
+            <p>
+              Welcome to MzansiMarketplace ("we", "our", "us"). By accessing or using our website and services, you agree to comply with and be bound by these Terms and Conditions. Please read them carefully before using our platform.
+            </p>
+          </section>
 
-            <section>
-              <h2 className="text-2xl font-bold text-stone-900 mb-4">3. Business Listings</h2>
-              <p>Businesses must accurately describe their services and products. We reserve the right to remove any listing that violates our community guidelines or South African law.</p>
-            </section>
+          <section>
+            <h2 className="text-xl font-bold text-stone-900 mb-2">2. Business Listings & Registration</h2>
+            <p>
+              Business owners registering on MzansiMarketplace warrant that all information provided—including business details, contact information, pricing, images, and operating addresses—is accurate, legal, and truthful in accordance with South African laws.
+            </p>
+          </section>
 
-            <section>
-              <h2 className="text-2xl font-bold text-stone-900 mb-4">4. Payments and Subscriptions</h2>
-              <p>All payments are processed securely via Payfast. Subscription fees are non-refundable unless required by law. Platform commission of 8% is applied on applicable transactions. You may cancel your subscription at any time.</p>
-            </section>
+          <section>
+            <h2 className="text-xl font-bold text-stone-900 mb-2">3. User Conduct</h2>
+            <p>
+              Users agree not to misuse the platform, submit fake reviews, engage in fraudulent transactions, or attempt unauthorized access to platform assets.
+            </p>
+          </section>
 
-            <section>
-              <h2 className="text-2xl font-bold text-stone-900 mb-4">5. Disclaimer of Warranties</h2>
-              <p>We provide the platform "as is" and make no guarantees regarding the quality, safety, or legality of services offered by businesses on MzansiMarketplace.</p>
-            </section>
+          <section>
+            <h2 className="text-xl font-bold text-stone-900 mb-2">4. Payments & Subscriptions</h2>
+            <p>
+              Subscription tier fees for businesses (Basic, Intermediate, Premium) are billed monthly in South African Rand (ZAR). Cancellations can be made at any time prior to the next billing cycle via the vendor dashboard.
+            </p>
+          </section>
 
-            <section>
-              <h2 className="text-2xl font-bold text-stone-900 mb-4">6. Contact</h2>
-              <p>For any legal inquiries regarding these terms, please contact legal@mzansimarketplace.co.za.</p>
-            </section>
-          </div>
+          <section>
+            <h2 className="text-xl font-bold text-stone-900 mb-2">5. Limitation of Liability</h2>
+            <p>
+              MzansiMarketplace serves as a directory and marketplace platform connecting buyers with verified local vendors. We are not liable for dispute agreements or service fulfillment directly between buyers and independent vendors.
+            </p>
+          </section>
+        </div>
+
+        <div className="mt-10 pt-6 border-t border-stone-200 flex justify-between items-center">
+          <Link href="/" className="btn btn-outline">
+            ← Back to Home
+          </Link>
+          <Link href="/privacy" className="text-green-700 font-semibold hover:underline text-sm">
+            Read Privacy Policy →
+          </Link>
         </div>
       </div>
     </main>

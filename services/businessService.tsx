@@ -16,6 +16,10 @@ export type CreateBusinessDto = {
   categoryId: string;
   cipcRegistrationNumber?: string;
   subscriptionTier?: string;
+  bannerUrl?: string;
+  bannerImageUrl?: string;
+  logoUrl?: string;
+  operatingHours?: string;
 };
 
 export type UpdateBusinessDto = {
@@ -31,8 +35,10 @@ export type UpdateBusinessDto = {
   facebookUrl?: string;
   categoryId?: string;
   bannerImageUrl?: string;
+  bannerUrl?: string;
   themeColor?: string;
   logoUrl?: string;
+  operatingHours?: string;
 };
 
 export type BusinessResponseDto = {
@@ -44,6 +50,7 @@ export type BusinessResponseDto = {
   city: string;
   province: string;
   phoneNumber?: string;
+  phone?: string;
   email?: string;
   websiteUrl?: string;
   instagramUrl?: string;
@@ -54,8 +61,10 @@ export type BusinessResponseDto = {
   cipcRegistrationNumber?: string;
   verificationStatus?: string;
   bannerImageUrl?: string;
+  bannerUrl?: string;
   themeColor?: string;
   logoUrl?: string;
+  operatingHours?: string;
 };
 
 export async function createBusiness(

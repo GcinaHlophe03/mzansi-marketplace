@@ -4,18 +4,42 @@ import Link from "next/link";
 import { useCategories } from "@/hooks/useCategories";
 import { useBusinesses } from "@/hooks/useBusinesses";
 
-const CATEGORY_ICONS: Record<string, string> = {
-  Electronics: "💻",
-  Automotive: "🚗",
-  "Home Services": "🏠",
-  Food: "🍔",
-  Health: "💊",
-  Fashion: "👗",
-  Beauty: "💄",
-  Education: "📚",
-  Finance: "💰",
-  Sports: "⚽",
+const CATEGORY_VISUALS: Record<string, { icon: string; image: string }> = {
+  Electronics: {
+    icon: "💻",
+    image: "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=400&q=80",
+  },
+  Automotive: {
+    icon: "🚗",
+    image: "https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=400&q=80",
+  },
+  "Home Services": {
+    icon: "🏠",
+    image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=400&q=80",
+  },
+  Food: {
+    icon: "🍔",
+    image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=400&q=80",
+  },
+  Health: {
+    icon: "💊",
+    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=400&q=80",
+  },
+  Fashion: {
+    icon: "👗",
+    image: "https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=400&q=80",
+  },
+  Beauty: {
+    icon: "💄",
+    image: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=400&q=80",
+  },
+  Education: {
+    icon: "📚",
+    image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80",
+  },
 };
+
+const DEFAULT_CAT_IMAGE = "https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?auto=format&fit=crop&w=400&q=80";
 
 const HOW_IT_WORKS = [
   {
@@ -43,7 +67,6 @@ const PLANS = [
     name: "Basic",
     price: 99,
     badge: null,
-    color: "var(--stone-700)",
     features: [
       "Business profile listing",
       "Up to 5 products/services",
@@ -56,7 +79,6 @@ const PLANS = [
     name: "Intermediate",
     price: 199,
     badge: "Most Popular",
-    color: "var(--green-700)",
     popular: true,
     features: [
       "Everything in Basic",
@@ -71,7 +93,6 @@ const PLANS = [
     name: "Premium",
     price: 299,
     badge: "Best Value",
-    color: "#92400e",
     features: [
       "Everything in Intermediate",
       "Unlimited products/services",
@@ -97,7 +118,6 @@ export default function HomePage() {
         className="hero-gradient"
         style={{ padding: "5rem 1.5rem 4rem", position: "relative", overflow: "hidden" }}
       >
-        {/* Decorative circles */}
         <div
           style={{
             position: "absolute",
@@ -181,10 +201,14 @@ export default function HomePage() {
             <Link href="/businesses" className="btn btn-white btn-lg">
               🔍 Explore Businesses
             </Link>
-            <Link href="/register" className="btn btn-outline btn-lg" style={{
-              borderColor: "rgba(255,255,255,0.5)",
-              color: "#ffffff",
-            }}>
+            <Link
+              href="/register"
+              className="btn btn-outline btn-lg"
+              style={{
+                borderColor: "rgba(255,255,255,0.5)",
+                color: "#ffffff",
+              }}
+            >
               List Your Business
             </Link>
           </div>
@@ -237,7 +261,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ========= CATEGORIES ========= */}
+      {/* ========= CATEGORIES WITH IMAGES ========= */}
       <section className="section" style={{ background: "#ffffff" }}>
         <div className="container">
           <div style={{ textAlign: "center", marginBottom: "2.5rem" }}>
@@ -260,47 +284,89 @@ export default function HomePage() {
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))",
-                gap: "1rem",
+                gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
+                gap: "1.25rem",
               }}
             >
-              {Array(8).fill(0).map((_, i) => (
-                <div key={i} className="skeleton" style={{ height: "90px" }} />
-              ))}
+              {Array(8)
+                .fill(0)
+                .map((_, i) => (
+                  <div key={i} className="skeleton" style={{ height: "140px" }} />
+                ))}
             </div>
           ) : (
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))",
-                gap: "1rem",
+                gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
+                gap: "1.25rem",
               }}
             >
-              {categories.map((cat) => (
-                <Link
-                  key={cat.id}
-                  href={`/businesses?category=${cat.id}`}
-                  style={{ textDecoration: "none" }}
-                >
-                  <div
-                    className="card card-hover"
-                    style={{ textAlign: "center", padding: "1.5rem 1rem", cursor: "pointer" }}
+              {categories.map((cat) => {
+                const visual = CATEGORY_VISUALS[cat.name] || {
+                  icon: "🏪",
+                  image: DEFAULT_CAT_IMAGE,
+                };
+
+                return (
+                  <Link
+                    key={cat.id}
+                    href={`/businesses?category=${cat.id}`}
+                    style={{ textDecoration: "none" }}
                   >
-                    <div style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>
-                      {CATEGORY_ICONS[cat.name] || "🏪"}
-                    </div>
-                    <p
+                    <div
+                      className="card card-hover"
                       style={{
-                        fontWeight: 600,
-                        fontSize: "0.875rem",
-                        color: "var(--stone-900)",
+                        padding: 0,
+                        overflow: "hidden",
+                        position: "relative",
+                        height: "140px",
+                        display: "flex",
+                        flexDirection: "column",
+                        justifyContent: "flex-end",
                       }}
                     >
-                      {cat.name}
-                    </p>
-                  </div>
-                </Link>
-              ))}
+                      <img
+                        src={visual.image}
+                        alt={cat.name}
+                        style={{
+                          position: "absolute",
+                          inset: 0,
+                          width: "100%",
+                          height: "100%",
+                          objectFit: "cover",
+                        }}
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).src = DEFAULT_CAT_IMAGE;
+                        }}
+                      />
+                      <div
+                        style={{
+                          position: "absolute",
+                          inset: 0,
+                          background: "linear-gradient(to top, rgba(12,10,9,0.85) 0%, rgba(12,10,9,0.2) 100%)",
+                        }}
+                      />
+                      <div
+                        style={{
+                          position: "relative",
+                          zIndex: 10,
+                          padding: "1rem",
+                          color: "#ffffff",
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "0.5rem",
+                        }}
+                      >
+                        <span style={{ fontSize: "1.5rem" }}>{visual.icon}</span>
+                        <p style={{ fontWeight: 700, fontSize: "1rem", color: "#ffffff", margin: 0 }}>
+                          {cat.name}
+                        </p>
+                      </div>
+                    </div>
+                  </Link>
+                );
+              })}
             </div>
           )}
         </div>
@@ -345,9 +411,11 @@ export default function HomePage() {
                 gap: "1.5rem",
               }}
             >
-              {Array(6).fill(0).map((_, i) => (
-                <div key={i} className="skeleton" style={{ height: "200px" }} />
-              ))}
+              {Array(6)
+                .fill(0)
+                .map((_, i) => (
+                  <div key={i} className="skeleton" style={{ height: "200px" }} />
+                ))}
             </div>
           ) : featured.length === 0 ? (
             <div
@@ -371,7 +439,7 @@ export default function HomePage() {
                 gap: "1.5rem",
               }}
             >
-              {featured.map((business) => (
+              {featured.map((business: any) => (
                 <Link
                   key={business.id}
                   href={`/business/${business.id}`}
@@ -381,15 +449,36 @@ export default function HomePage() {
                     {/* Banner */}
                     <div
                       style={{
-                        height: "120px",
-                        background: "linear-gradient(135deg, var(--green-900), var(--green-700))",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        fontSize: "2.5rem",
+                        height: "140px",
+                        background: "var(--green-900)",
+                        position: "relative",
+                        overflow: "hidden",
                       }}
                     >
-                      🏪
+                      {business.bannerUrl ? (
+                        <img
+                          src={business.bannerUrl}
+                          alt={business.name}
+                          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                          onError={(e) => {
+                            (e.target as HTMLElement).style.display = "none";
+                          }}
+                        />
+                      ) : (
+                        <div
+                          style={{
+                            width: "100%",
+                            height: "100%",
+                            background: "linear-gradient(135deg, var(--green-900), var(--green-700))",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            fontSize: "2.5rem",
+                          }}
+                        >
+                          🏪
+                        </div>
+                      )}
                     </div>
                     <div style={{ padding: "1.25rem" }}>
                       <div
@@ -514,7 +603,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ========= PRICING ========= */}
+      {/* ========= CLEAN PRICING SECTION (NO EXCESSIVE ANIMATIONS) ========= */}
       <section className="section" style={{ background: "#ffffff" }}>
         <div className="container">
           <div style={{ textAlign: "center", marginBottom: "3rem" }}>
@@ -639,52 +728,6 @@ export default function HomePage() {
                 </Link>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ========= CTA ========= */}
-      <section
-        style={{
-          background: "linear-gradient(135deg, var(--green-900) 0%, var(--green-800) 100%)",
-          padding: "5rem 1.5rem",
-          textAlign: "center",
-        }}
-      >
-        <div className="container-sm">
-          <h2
-            style={{
-              fontSize: "2.25rem",
-              fontWeight: 800,
-              color: "#ffffff",
-              letterSpacing: "-0.02em",
-              marginBottom: "1rem",
-            }}
-          >
-            Own a Business?
-          </h2>
-          <p
-            style={{
-              color: "rgba(255,255,255,0.75)",
-              fontSize: "1.1rem",
-              marginBottom: "2rem",
-              lineHeight: 1.7,
-            }}
-          >
-            Join thousands of South African business owners growing their customer base
-            on MzansiMarketplace. Start from as little as R99/month.
-          </p>
-          <div style={{ display: "flex", justifyContent: "center", gap: "1rem", flexWrap: "wrap" }}>
-            <Link href="/register" className="btn btn-white btn-lg">
-              🚀 List Your Business
-            </Link>
-            <Link
-              href="/businesses"
-              className="btn btn-lg"
-              style={{ borderColor: "rgba(255,255,255,0.4)", color: "#ffffff", border: "2px solid rgba(255,255,255,0.4)" }}
-            >
-              Browse First
-            </Link>
           </div>
         </div>
       </section>
