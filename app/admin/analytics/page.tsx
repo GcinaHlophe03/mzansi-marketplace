@@ -3,6 +3,10 @@ import { useEffect, useState } from 'react';
 import { apiClient } from '@/services/apiClient';
 import { getStoredAuth } from '@/services/authService';
 import type { ApiResponse } from '@/types/api';
+import {
+  PieChart, Pie, Cell, Tooltip as RechartsTooltip, Legend,
+  BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer
+} from 'recharts';
 
 type Business = { id: string; name: string; city?: string; province?: string; subscriptionTier?: string; rating?: number; isVerified?: boolean; verificationStatus?: string; isFeatured?: boolean; reviewCount?: number; viewCount?: number };
 type Stats = { totalUsers?: number; totalBusinesses?: number; totalRevenue?: number; activeSubscriptions?: number; basicCount?: number; intermediateCount?: number; premiumCount?: number };
@@ -80,42 +84,51 @@ export default function AdminAnalyticsPage() {
         {/* Tier Breakdown */}
         <div className="card bg-white shadow-sm p-6">
           <h2 className="font-bold text-stone-900 mb-4">Subscription Tier Breakdown</h2>
-          <div className="space-y-3">
-            {[
-              { tier: 'Premium', count: businesses.filter(b => b.subscriptionTier === 'Premium').length, color: 'bg-yellow-400', textColor: 'text-yellow-700' },
-              { tier: 'Intermediate', count: businesses.filter(b => b.subscriptionTier === 'Intermediate').length, color: 'bg-emerald-400', textColor: 'text-emerald-700' },
-              { tier: 'Basic', count: businesses.filter(b => !b.subscriptionTier || b.subscriptionTier === 'Basic').length, color: 'bg-stone-300', textColor: 'text-stone-700' },
-            ].map(t => (
-              <div key={t.tier}>
-                <div className="flex justify-between text-sm mb-1">
-                  <span className={`font-semibold ${t.textColor}`}>{t.tier}</span>
-                  <span className="text-stone-500">{t.count} businesses</span>
-                </div>
-                <div className="h-3 bg-stone-100 rounded-full overflow-hidden">
-                  <div className={`h-full ${t.color} rounded-full transition-all duration-700`}
-                    style={{ width: `${businesses.length ? (t.count / businesses.length * 100) : 0}%` }} />
-                </div>
-              </div>
-            ))}
+          <div className="h-64 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart>
+                <Pie
+                  data={[
+                    { name: 'Premium', value: businesses.filter(b => b.subscriptionTier === 'Premium').length },
+                    { name: 'Intermediate', value: businesses.filter(b => b.subscriptionTier === 'Intermediate').length },
+                    { name: 'Basic', value: businesses.filter(b => !b.subscriptionTier || b.subscriptionTier === 'Basic').length }
+                  ]}
+                  cx="50%"
+                  cy="50%"
+                  innerRadius={60}
+                  outerRadius={80}
+                  paddingAngle={5}
+                  dataKey="value"
+                >
+                  <Cell fill="#facc15" /> {/* yellow-400 */}
+                  <Cell fill="#34d399" /> {/* emerald-400 */}
+                  <Cell fill="#d6d3d1" /> {/* stone-300 */}
+                </Pie>
+                <RechartsTooltip formatter={(value: number) => [`${value} businesses`, 'Count']} />
+                <Legend verticalAlign="bottom" height={36} />
+              </PieChart>
+            </ResponsiveContainer>
           </div>
         </div>
 
         {/* Province Distribution */}
         <div className="card bg-white shadow-sm p-6">
           <h2 className="font-bold text-stone-900 mb-4">Top Provinces by Listings</h2>
-          <div className="space-y-2">
-            {provinceData.map(p => (
-              <div key={p.province} className="flex items-center gap-3">
-                <span className="text-xs text-stone-500 w-32 truncate">{p.province}</span>
-                <div className="flex-1 h-3 bg-stone-100 rounded-full overflow-hidden">
-                  <div className="h-full bg-gradient-to-r from-emerald-400 to-teal-500 rounded-full"
-                    style={{ width: `${p.count / maxCount * 100}%` }} />
-                </div>
-                <span className="text-xs font-bold text-stone-700 w-6">{p.count}</span>
-              </div>
-            ))}
-            {provinceData.every(p => p.count === 0) && <p className="text-sm text-stone-400">Province data not yet available.</p>}
-          </div>
+          {provinceData.every(p => p.count === 0) ? (
+             <p className="text-sm text-stone-400 py-10 text-center">Province data not yet available.</p>
+          ) : (
+            <div className="h-64 w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={provinceData} layout="vertical" margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                  <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#e7e5e4" />
+                  <XAxis type="number" hide />
+                  <YAxis dataKey="province" type="category" width={100} axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#78716c' }} />
+                  <RechartsTooltip cursor={{ fill: '#f5f5f4' }} />
+                  <Bar dataKey="count" fill="#10b981" radius={[0, 4, 4, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          )}
         </div>
       </div>
 

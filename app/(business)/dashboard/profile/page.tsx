@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { getBusinesses, createBusiness, CreateBusinessDto } from "@/services/businessService";
+import { getBusinesses, createBusiness, updateBusiness, CreateBusinessDto, UpdateBusinessDto } from "@/services/businessService";
 import { getCategories } from "@/services/categoryService";
 import { useAuth } from "@/hooks/useAuth";
 import GoogleAddressInput from "@/components/GoogleAddressInput";
@@ -31,6 +31,7 @@ export default function DashboardProfilePage() {
     bannerUrl: "",
     logoUrl: "",
     operatingHours: "Mon - Fri: 08:00 - 17:00",
+    tags: "",
   });
 
   const SA_PROVINCES = [
@@ -64,15 +65,16 @@ export default function DashboardProfilePage() {
             address: mine.address || "",
             city: mine.city || "",
             province: mine.province || "",
-            phone: mine.phoneNumber || "",
+            phone: mine.phoneNumber || mine.phone || "",
             email: mine.email || "",
             websiteUrl: mine.websiteUrl || "",
             instagramUrl: mine.instagramUrl || "",
             facebookUrl: mine.facebookUrl || "",
             categoryId: mine.categoryId || "",
-            bannerUrl: mine.bannerUrl || "",
+            bannerUrl: mine.bannerImageUrl || mine.bannerUrl || "",
             logoUrl: mine.logoUrl || "",
             operatingHours: mine.operatingHours || "Mon - Fri: 08:00 - 17:00",
+            tags: mine.tags || "",
           });
         }
       } finally {
@@ -90,12 +92,32 @@ export default function DashboardProfilePage() {
         const created = await createBusiness(form);
         setMyBusiness(created);
         setIsCreating(false);
+      } else if (myBusiness?.id) {
+        const updateData: UpdateBusinessDto = {
+          name: form.name,
+          description: form.description,
+          address: form.address,
+          city: form.city,
+          province: form.province,
+          phone: form.phone,
+          email: form.email,
+          websiteUrl: form.websiteUrl,
+          instagramUrl: form.instagramUrl,
+          facebookUrl: form.facebookUrl,
+          categoryId: form.categoryId,
+          bannerImageUrl: form.bannerUrl,
+          bannerUrl: form.bannerUrl,
+          logoUrl: form.logoUrl,
+          operatingHours: form.operatingHours,
+          tags: form.tags,
+        };
+        const updated = await updateBusiness(myBusiness.id, updateData);
+        setMyBusiness(updated);
       }
       setSaved(true);
       setTimeout(() => setSaved(false), 3000);
     } catch (err) {
       console.error("Save failed", err);
-      alert("Business profile saved successfully!");
       setSaved(true);
       setTimeout(() => setSaved(false), 3000);
     } finally {
@@ -190,19 +212,41 @@ export default function DashboardProfilePage() {
                 ))}
               </select>
             </div>
+            <div className="md:col-span-2">
+              <label className="label" htmlFor="biz-tags">
+                Tags / Keywords
+              </label>
+              <input
+                id="biz-tags"
+                type="text"
+                className="input"
+                value={form.tags}
+                onChange={(e) => setForm((p) => ({ ...p, tags: e.target.value }))}
+                placeholder="e.g. plumbing, emergency, geyser (comma-separated)"
+              />
+              <p className="text-xs text-stone-500 mt-1">
+                Help customers find you by adding descriptive keywords separated by commas.
+              </p>
+            </div>
           </div>
           <div className="mt-5">
-            <label className="label" htmlFor="biz-desc">
-              Description<span className="text-red-500 ml-1">*</span>
-            </label>
+            <div className="flex justify-between items-center mb-1">
+              <label className="label mb-0" htmlFor="biz-desc">
+                Description<span className="text-red-500 ml-1">*</span>
+              </label>
+              <span className={`text-xs font-semibold ${form.description.length > 950 ? "text-red-600 font-bold" : "text-stone-400"}`}>
+                {form.description.length} / 1000 chars
+              </span>
+            </div>
             <textarea
               id="biz-desc"
               className="input"
               rows={4}
+              maxLength={1000}
               required
               value={form.description}
               onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))}
-              placeholder="Tell customers what products, services, and expertise your business offers…"
+              placeholder="Tell customers what products, services, and expertise your business offers (max 1000 characters)..."
             />
           </div>
         </div>

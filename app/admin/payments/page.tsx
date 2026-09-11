@@ -21,7 +21,7 @@ export default function AdminPaymentsPage() {
   useEffect(() => {
     async function load() {
       const auth = getStoredAuth();
-      const res = await apiClient<ApiResponse<Payment[]>>('/Admin/payments', { method: 'GET' }, auth?.token).catch(() => ({ data: [] as Payment[] }));
+      const res = await apiClient<ApiResponse<Payment[]>>('/Admin/payments/ledger', { method: 'GET' }, auth?.token).catch(() => ({ data: [] as Payment[] }));
       setPayments((res as any).data || []);
       setLoading(false);
     }

@@ -20,6 +20,7 @@ export type CreateBusinessDto = {
   bannerImageUrl?: string;
   logoUrl?: string;
   operatingHours?: string;
+  tags?: string;
 };
 
 export type UpdateBusinessDto = {
@@ -39,6 +40,7 @@ export type UpdateBusinessDto = {
   themeColor?: string;
   logoUrl?: string;
   operatingHours?: string;
+  tags?: string;
 };
 
 export type BusinessResponseDto = {
@@ -65,6 +67,12 @@ export type BusinessResponseDto = {
   themeColor?: string;
   logoUrl?: string;
   operatingHours?: string;
+  rating?: number;
+  reviewCount?: number;
+  isFeatured?: boolean;
+  tags?: string;
+  latitude?: number;
+  longitude?: number;
 };
 
 export async function createBusiness(
@@ -135,4 +143,56 @@ export async function updateBusiness(
   );
 
   return response.data;
+}
+
+export type SearchBusinessesParams = {
+  query?: string;
+  categoryId?: string;
+  subcategoryId?: string;
+  tag?: string;
+  province?: string;
+  city?: string;
+  featuredOnly?: boolean;
+  verifiedOnly?: boolean;
+  minRating?: number;
+  sortBy?: string;
+  page?: number;
+  pageSize?: number;
+};
+
+export async function searchBusinesses(
+  params: SearchBusinessesParams
+): Promise<BusinessResponseDto[]> {
+  const queryParams = new URLSearchParams();
+  
+  if (params.query) queryParams.append('query', params.query);
+  if (params.categoryId) queryParams.append('categoryId', params.categoryId);
+  if (params.subcategoryId) queryParams.append('subcategoryId', params.subcategoryId);
+  if (params.tag) queryParams.append('tag', params.tag);
+  if (params.province) queryParams.append('province', params.province);
+  if (params.city) queryParams.append('city', params.city);
+  if (params.featuredOnly) queryParams.append('featuredOnly', 'true');
+  if (params.verifiedOnly) queryParams.append('verifiedOnly', 'true');
+  if (params.minRating) queryParams.append('minRating', params.minRating.toString());
+  if (params.sortBy) queryParams.append('sortBy', params.sortBy);
+  if (params.page) queryParams.append('page', params.page.toString());
+  if (params.pageSize) queryParams.append('pageSize', params.pageSize.toString());
+
+  const queryString = queryParams.toString();
+  const endpoint = queryString ? `/Business/search?${queryString}` : '/Business/search';
+
+  try {
+    const response = await apiClient<any>(endpoint, {
+      method: "GET",
+    });
+    
+    // Handle both wrapped PagedResult and raw arrays
+    if (response && response.items) {
+      return response.items;
+    }
+    return Array.isArray(response) ? response : [];
+  } catch (error) {
+    console.error("Search API error:", error);
+    return [];
+  }
 }

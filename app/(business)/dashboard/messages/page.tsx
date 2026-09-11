@@ -44,7 +44,6 @@ export default function DashboardMessagesPage() {
     async function loadMessages() {
       if (!activeConv) return;
       try {
-        // the property name of conversationId could be 'id'
         const msgs = await getConversationMessages(activeConv.id);
         setMessages(msgs || []);
       } catch (err) {
@@ -53,6 +52,10 @@ export default function DashboardMessagesPage() {
       }
     }
     loadMessages();
+
+    // Auto-poll every 3 seconds for live customer messages
+    const interval = setInterval(loadMessages, 3000);
+    return () => clearInterval(interval);
   }, [activeConv]);
 
   async function handleSend(e: React.FormEvent) {

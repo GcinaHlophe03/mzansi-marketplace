@@ -42,3 +42,45 @@ export async function getProducts(): Promise<ProductResponseDto[]> {
     method: "GET",
   });
 }
+
+export async function getProductById(id: string): Promise<ProductResponseDto> {
+  return apiClient<ProductResponseDto>(`/Product/${id}`, {
+    method: "GET",
+  });
+}
+
+export async function updateProduct(
+  id: string,
+  data: Partial<CreateProductDto>
+): Promise<ProductResponseDto> {
+  const auth = getStoredAuth();
+
+  if (!auth?.token) {
+    throw new Error("Not authenticated");
+  }
+
+  return apiClient<ProductResponseDto>(
+    `/Product/${id}`,
+    {
+      method: "PUT",
+      body: JSON.stringify(data),
+    },
+    auth.token
+  );
+}
+
+export async function deleteProduct(id: string): Promise<void> {
+  const auth = getStoredAuth();
+
+  if (!auth?.token) {
+    throw new Error("Not authenticated");
+  }
+
+  return apiClient<void>(
+    `/Product/${id}`,
+    {
+      method: "DELETE",
+    },
+    auth.token
+  );
+}

@@ -131,9 +131,9 @@ export default function BillingPage() {
         </div>
       )}
 
-      <div className="mt-8 p-5 bg-stone-50 rounded-2xl border border-border text-sm text-stone-600">
-        <p className="font-semibold mb-1">💳 Powered by Yoco</p>
-        <p>Payments are processed securely by Yoco. We never store your card details. Subscriptions renew monthly and can be cancelled anytime.</p>
+      <div className="mt-8 p-5 bg-stone-50 rounded-2xl border border-stone-200 text-sm text-stone-600">
+        <p className="font-semibold text-stone-900 mb-1">💳 Monthly Payfast Invoice Payment Request Model</p>
+        <p>No card details stored. You will receive an invoice payment link via email/SMS each month to renew your business subscription easily via Payfast.</p>
       </div>
     </div>
   );

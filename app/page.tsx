@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import BusinessCard from "@/components/business/BusinessCard";
 import { useCategories } from "@/hooks/useCategories";
 import { useBusinesses } from "@/hooks/useBusinesses";
 
@@ -46,7 +47,7 @@ const HOW_IT_WORKS = [
     step: "01",
     icon: "🔍",
     title: "Search & Discover",
-    desc: "Browse thousands of local businesses by category, location, or keyword.",
+    desc: "Browse local businesses by category, location, or keyword.",
   },
   {
     step: "02",
@@ -58,49 +59,63 @@ const HOW_IT_WORKS = [
     step: "03",
     icon: "📅",
     title: "Book & Buy",
-    desc: "Book appointments or purchase products with ease — all in one place.",
+    desc: "Book appointments or purchase products with ease.",
   },
 ];
 
 const PLANS = [
   {
+    name: "Free Listing",
+    price: 0,
+    badge: "Start Free",
+    popular: false,
+    features: [
+      "Basic business profile",
+      "Up to 3 products/services",
+      "Contact information",
+      "Customer reviews",
+      "Standard listing",
+    ],
+  },
+  {
     name: "Basic",
     price: 99,
     badge: null,
+    popular: false,
     features: [
       "Business profile listing",
-      "Up to 5 products/services",
+      "Up to 10 products/services",
       "Customer messaging",
       "Basic analytics",
       "Standard support",
     ],
   },
   {
-    name: "Intermediate",
+    name: "Growth",
     price: 199,
     badge: "Most Popular",
     popular: true,
     features: [
       "Everything in Basic",
-      "Up to 25 products/services",
-      "Featured in search results",
-      "Detailed analytics & insights",
-      "Priority support",
+      "Up to 30 products/services",
+      "Featured placement in search",
+      "Detailed analytics & leads",
+      "Priority WhatsApp support",
       "Booking management",
     ],
   },
   {
-    name: "Premium",
+    name: "Pro",
     price: 299,
     badge: "Best Value",
+    popular: false,
     features: [
-      "Everything in Intermediate",
+      "Everything in Growth",
       "Unlimited products/services",
-      "Top placement in search",
+      "Top placement in Durban & Joburg",
       "Advanced analytics dashboard",
       "Dedicated account manager",
-      "Custom branding options",
-      "API access",
+      "Promotions & custom branding",
     ],
   },
 ];
@@ -109,36 +124,38 @@ export default function HomePage() {
   const { categories, loading: categoriesLoading } = useCategories();
   const { businesses, loading: businessesLoading } = useBusinesses();
 
-  const featured = Array.isArray(businesses) ? businesses.slice(0, 6) : [];
+  const featured = Array.isArray(businesses) ? businesses.slice(0, 8) : [];
 
   return (
-    <main>
+    <main className="overflow-x-hidden">
+      {/* ========= PROMOTION BANNERS HEADER CAROUSEL ========= */}
+      <section style={{ background: "var(--green-950)", padding: "0.75rem 1rem", borderBottom: "1px solid rgba(255,255,255,0.1)" }}>
+        <div className="container flex items-center justify-between gap-4 text-xs sm:text-sm text-emerald-100">
+          <div className="flex items-center gap-2 overflow-hidden truncate">
+            <span className="bg-amber-500 text-stone-950 text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider">Promo</span>
+            <span className="font-semibold text-white">🔥 Special Offers & Sales:</span>
+            <span className="truncate opacity-90">Get up to 20% off local Durban home services & salon packages this week!</span>
+          </div>
+          <Link href="/businesses?promo=true" className="underline font-bold hover:text-white flex-shrink-0 text-xs">
+            View Promos →
+          </Link>
+        </div>
+      </section>
+
       {/* ========= HERO ========= */}
       <section
         className="hero-gradient"
-        style={{ padding: "5rem 1.5rem 4rem", position: "relative", overflow: "hidden" }}
+        style={{ padding: "4rem 1rem 3.5rem", position: "relative", overflow: "hidden" }}
       >
         <div
           style={{
             position: "absolute",
             top: "-100px",
             right: "-100px",
-            width: "400px",
-            height: "400px",
+            width: "350px",
+            height: "350px",
             borderRadius: "50%",
             background: "rgba(34,197,94,0.06)",
-            pointerEvents: "none",
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            bottom: "-80px",
-            left: "-80px",
-            width: "300px",
-            height: "300px",
-            borderRadius: "50%",
-            background: "rgba(34,197,94,0.04)",
             pointerEvents: "none",
           }}
         />
@@ -153,7 +170,7 @@ export default function HomePage() {
               border: "1px solid rgba(34,197,94,0.3)",
               borderRadius: "9999px",
               padding: "0.375rem 1rem",
-              marginBottom: "1.5rem",
+              marginBottom: "1.25rem",
               color: "var(--green-400)",
               fontSize: "0.85rem",
               fontWeight: 600,
@@ -164,7 +181,7 @@ export default function HomePage() {
 
           <h1
             style={{
-              fontSize: "clamp(2.25rem, 5vw, 3.75rem)",
+              fontSize: "clamp(2rem, 5vw, 3.5rem)",
               fontWeight: 900,
               color: "#ffffff",
               lineHeight: 1.15,
@@ -179,22 +196,21 @@ export default function HomePage() {
 
           <p
             style={{
-              fontSize: "1.125rem",
+              fontSize: "1rem",
               color: "rgba(255,255,255,0.75)",
               maxWidth: "560px",
-              margin: "0 auto 2.5rem",
-              lineHeight: 1.7,
+              margin: "0 auto 2rem",
+              lineHeight: 1.6,
             }}
           >
-            Find trusted services, book appointments, buy local products, and support
-            entrepreneurs across South Africa.
+            Find trusted services in Durban, Johannesburg, Cape Town and nationwide. Support local entrepreneurs today.
           </p>
 
           <div
             style={{
               display: "flex",
               justifyContent: "center",
-              gap: "1rem",
+              gap: "0.75rem",
               flexWrap: "wrap",
             }}
           >
@@ -212,167 +228,142 @@ export default function HomePage() {
               List Your Business
             </Link>
           </div>
-
-          {/* Stats */}
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              gap: "3rem",
-              marginTop: "3.5rem",
-              paddingTop: "2.5rem",
-              borderTop: "1px solid rgba(255,255,255,0.1)",
-              flexWrap: "wrap",
-            }}
-          >
-            {[
-              { n: "500+", label: "Businesses" },
-              { n: "10k+", label: "Happy Customers" },
-              { n: "9", label: "Provinces" },
-              { n: "4.8★", label: "Average Rating" },
-            ].map((s) => (
-              <div key={s.label} style={{ textAlign: "center" }}>
-                <div style={{ fontSize: "1.75rem", fontWeight: 800, color: "#ffffff" }}>
-                  {s.n}
-                </div>
-                <div style={{ fontSize: "0.8rem", color: "rgba(255,255,255,0.6)", fontWeight: 500 }}>
-                  {s.label}
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
       {/* ========= SEARCH BAR ========= */}
-      <section style={{ background: "var(--cream-100)", padding: "1.5rem" }}>
+      <section style={{ background: "var(--cream-100)", padding: "1.25rem 1rem" }}>
         <div className="container-sm">
-          <div style={{ display: "flex", gap: "0.75rem", alignItems: "center" }}>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              const form = e.target as HTMLFormElement;
+              const input = form.elements.namedItem("query") as HTMLInputElement;
+              if (input?.value) {
+                window.location.href = `/search?q=${encodeURIComponent(input.value)}`;
+              }
+            }}
+            className="flex flex-col sm:flex-row gap-2"
+          >
             <input
               type="text"
-              placeholder="Search for services, businesses or categories..."
-              className="input"
-              style={{ flex: 1 }}
+              name="query"
+              placeholder="Search for plumbers, electricians, salons, caterers..."
+              className="input flex-1"
             />
-            <Link href="/businesses" className="btn btn-primary" style={{ whiteSpace: "nowrap" }}>
+            <button type="submit" className="btn btn-primary w-full sm:w-auto justify-center">
               Search
-            </Link>
-          </div>
+            </button>
+          </form>
         </div>
       </section>
 
-      {/* ========= CATEGORIES WITH IMAGES ========= */}
+      {/* ========= CATEGORIES ========= */}
       <section className="section" style={{ background: "#ffffff" }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "2.5rem" }}>
+          <div style={{ textAlign: "center", marginBottom: "2rem" }}>
             <h2
               style={{
-                fontSize: "2rem",
+                fontSize: "1.75rem",
                 fontWeight: 800,
                 color: "var(--stone-900)",
                 letterSpacing: "-0.02em",
               }}
             >
-              Browse by Category
+              Browse Top Categories
             </h2>
-            <p style={{ color: "var(--muted)", marginTop: "0.5rem" }}>
-              Find exactly what you need in your area
+            <p style={{ color: "var(--muted)", marginTop: "0.25rem", fontSize: "0.9rem" }}>
+              Explore featured industries and local services
             </p>
           </div>
 
           {categoriesLoading ? (
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
-                gap: "1.25rem",
-              }}
-            >
-              {Array(8)
-                .fill(0)
-                .map((_, i) => (
-                  <div key={i} className="skeleton" style={{ height: "140px" }} />
-                ))}
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 gap-3">
+              {Array(6).fill(0).map((_, i) => (
+                <div key={i} className="skeleton h-28 rounded-2xl" />
+              ))}
             </div>
           ) : (
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
-                gap: "1.25rem",
-              }}
-            >
-              {categories.map((cat) => {
-                const visual = CATEGORY_VISUALS[cat.name] || {
-                  icon: "🏪",
-                  image: DEFAULT_CAT_IMAGE,
-                };
+            <>
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 gap-4">
+                {categories.slice(0, 6).map((cat) => {
+                  const visual = CATEGORY_VISUALS[cat.name] || {
+                    icon: "🏪",
+                    image: DEFAULT_CAT_IMAGE,
+                  };
 
-                return (
-                  <Link
-                    key={cat.id}
-                    href={`/businesses?category=${cat.id}`}
-                    style={{ textDecoration: "none" }}
-                  >
-                    <div
-                      className="card card-hover"
-                      style={{
-                        padding: 0,
-                        overflow: "hidden",
-                        position: "relative",
-                        height: "140px",
-                        display: "flex",
-                        flexDirection: "column",
-                        justifyContent: "flex-end",
-                      }}
+                  return (
+                    <Link
+                      key={cat.id}
+                      href={`/businesses?category=${cat.id}`}
+                      style={{ textDecoration: "none" }}
                     >
-                      <img
-                        src={visual.image}
-                        alt={cat.name}
-                        style={{
-                          position: "absolute",
-                          inset: 0,
-                          width: "100%",
-                          height: "100%",
-                          objectFit: "cover",
-                        }}
-                        onError={(e) => {
-                          (e.target as HTMLImageElement).src = DEFAULT_CAT_IMAGE;
-                        }}
-                      />
                       <div
+                        className="card card-hover"
                         style={{
-                          position: "absolute",
-                          inset: 0,
-                          background: "linear-gradient(to top, rgba(12,10,9,0.85) 0%, rgba(12,10,9,0.2) 100%)",
-                        }}
-                      />
-                      <div
-                        style={{
+                          padding: 0,
+                          overflow: "hidden",
                           position: "relative",
-                          zIndex: 10,
-                          padding: "1rem",
-                          color: "#ffffff",
+                          height: "120px",
                           display: "flex",
-                          alignItems: "center",
-                          gap: "0.5rem",
+                          flexDirection: "column",
+                          justifyContent: "flex-end",
                         }}
                       >
-                        <span style={{ fontSize: "1.5rem" }}>{visual.icon}</span>
-                        <p style={{ fontWeight: 700, fontSize: "1rem", color: "#ffffff", margin: 0 }}>
-                          {cat.name}
-                        </p>
+                        <img
+                          src={visual.image}
+                          alt={cat.name}
+                          style={{
+                            position: "absolute",
+                            inset: 0,
+                            width: "100%",
+                            height: "100%",
+                            objectFit: "cover",
+                          }}
+                          onError={(e) => {
+                            (e.target as HTMLImageElement).src = DEFAULT_CAT_IMAGE;
+                          }}
+                        />
+                        <div
+                          style={{
+                            position: "absolute",
+                            inset: 0,
+                            background: "linear-gradient(to top, rgba(12,10,9,0.85) 0%, rgba(12,10,9,0.15) 100%)",
+                          }}
+                        />
+                        <div
+                          style={{
+                            position: "relative",
+                            zIndex: 10,
+                            padding: "0.875rem",
+                            color: "#ffffff",
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "0.5rem",
+                          }}
+                        >
+                          <span style={{ fontSize: "1.35rem" }}>{visual.icon}</span>
+                          <p style={{ fontWeight: 700, fontSize: "0.95rem", color: "#ffffff", margin: 0 }} className="truncate">
+                            {cat.name}
+                          </p>
+                        </div>
                       </div>
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
+                    </Link>
+                  );
+                })}
+              </div>
+
+              <div className="text-center mt-6">
+                <Link href="/categories" className="btn btn-outline btn-md">
+                  See All Categories →
+                </Link>
+              </div>
+            </>
           )}
         </div>
       </section>
 
-      {/* ========= FEATURED BUSINESSES ========= */}
+      {/* ========= COMPACT FEATURED BUSINESS TILES ========= */}
       <section className="section" style={{ background: "var(--cream-white)" }}>
         <div className="container">
           <div
@@ -380,13 +371,13 @@ export default function HomePage() {
               display: "flex",
               justifyContent: "space-between",
               alignItems: "center",
-              marginBottom: "2rem",
+              marginBottom: "1.5rem",
             }}
           >
             <div>
               <h2
                 style={{
-                  fontSize: "2rem",
+                  fontSize: "1.75rem",
                   fontWeight: 800,
                   color: "var(--stone-900)",
                   letterSpacing: "-0.02em",
@@ -394,337 +385,86 @@ export default function HomePage() {
               >
                 Featured Businesses
               </h2>
-              <p style={{ color: "var(--muted)", marginTop: "0.25rem" }}>
-                Top-rated businesses near you
+              <p style={{ color: "var(--muted)", fontSize: "0.85rem" }}>
+                Top-rated local services near you
               </p>
             </div>
-            <Link href="/businesses" className="btn btn-outline">
+            <Link href="/businesses" className="btn btn-outline btn-sm">
               View All →
             </Link>
           </div>
 
           {businessesLoading ? (
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))",
-                gap: "1.5rem",
-              }}
-            >
-              {Array(6)
-                .fill(0)
-                .map((_, i) => (
-                  <div key={i} className="skeleton" style={{ height: "200px" }} />
-                ))}
-            </div>
-          ) : featured.length === 0 ? (
-            <div
-              style={{
-                textAlign: "center",
-                padding: "4rem 2rem",
-                color: "var(--muted)",
-              }}
-            >
-              <div style={{ fontSize: "3rem", marginBottom: "1rem" }}>🏪</div>
-              <p>No businesses listed yet. Be the first!</p>
-              <Link href="/register" className="btn btn-primary" style={{ marginTop: "1rem" }}>
-                List Your Business
-              </Link>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+              {Array(8).fill(0).map((_, i) => (
+                <div key={i} className="skeleton h-44 rounded-2xl" />
+              ))}
             </div>
           ) : (
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))",
-                gap: "1.5rem",
-              }}
-            >
+            /* Slightly smaller compact tiles */
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
               {featured.map((business: any) => (
-                <Link
-                  key={business.id}
-                  href={`/business/${business.id}`}
-                  style={{ textDecoration: "none" }}
-                >
-                  <div className="card card-hover" style={{ padding: 0, overflow: "hidden" }}>
-                    {/* Banner */}
-                    <div
-                      style={{
-                        height: "140px",
-                        background: "var(--green-900)",
-                        position: "relative",
-                        overflow: "hidden",
-                      }}
-                    >
-                      {business.bannerUrl ? (
-                        <img
-                          src={business.bannerUrl}
-                          alt={business.name}
-                          style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                          onError={(e) => {
-                            (e.target as HTMLElement).style.display = "none";
-                          }}
-                        />
-                      ) : (
-                        <div
-                          style={{
-                            width: "100%",
-                            height: "100%",
-                            background: "linear-gradient(135deg, var(--green-900), var(--green-700))",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            fontSize: "2.5rem",
-                          }}
-                        >
-                          🏪
-                        </div>
-                      )}
-                    </div>
-                    <div style={{ padding: "1.25rem" }}>
-                      <div
-                        style={{
-                          display: "flex",
-                          justifyContent: "space-between",
-                          alignItems: "flex-start",
-                        }}
-                      >
-                        <h3
-                          style={{
-                            fontWeight: 700,
-                            fontSize: "1rem",
-                            color: "var(--stone-900)",
-                          }}
-                        >
-                          {business.name}
-                        </h3>
-                        <span className="badge badge-green">✓ Verified</span>
-                      </div>
-                      <p
-                        style={{
-                          fontSize: "0.85rem",
-                          color: "var(--muted)",
-                          marginTop: "0.4rem",
-                          lineHeight: 1.5,
-                          display: "-webkit-box",
-                          WebkitLineClamp: 2,
-                          WebkitBoxOrient: "vertical",
-                          overflow: "hidden",
-                        }}
-                      >
-                        {business.description || "Local business serving the community."}
-                      </p>
-                      {(business.city || business.province) && (
-                        <p
-                          style={{
-                            fontSize: "0.8rem",
-                            color: "var(--muted)",
-                            marginTop: "0.75rem",
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "0.25rem",
-                          }}
-                        >
-                          📍 {[business.city, business.province].filter(Boolean).join(", ")}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                </Link>
+                <BusinessCard key={business.id} business={business} showFeaturedBadge={false} />
               ))}
             </div>
           )}
         </div>
       </section>
 
-      {/* ========= HOW IT WORKS ========= */}
-      <section className="section" style={{ background: "var(--green-950)" }}>
-        <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "3rem" }}>
-            <h2
-              style={{
-                fontSize: "2rem",
-                fontWeight: 800,
-                color: "#ffffff",
-                letterSpacing: "-0.02em",
-              }}
-            >
-              How It Works
-            </h2>
-            <p style={{ color: "rgba(255,255,255,0.6)", marginTop: "0.5rem" }}>
-              Three simple steps to connect with local businesses
-            </p>
-          </div>
-
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-              gap: "2rem",
-            }}
-          >
-            {HOW_IT_WORKS.map((item) => (
-              <div
-                key={item.step}
-                style={{
-                  background: "rgba(255,255,255,0.05)",
-                  border: "1px solid rgba(255,255,255,0.1)",
-                  borderRadius: "1rem",
-                  padding: "2rem",
-                }}
-              >
-                <div
-                  style={{
-                    fontSize: "0.75rem",
-                    fontWeight: 700,
-                    color: "var(--green-400)",
-                    letterSpacing: "0.1em",
-                    marginBottom: "1rem",
-                  }}
-                >
-                  STEP {item.step}
-                </div>
-                <div style={{ fontSize: "2.5rem", marginBottom: "1rem" }}>{item.icon}</div>
-                <h3
-                  style={{
-                    fontWeight: 700,
-                    fontSize: "1.1rem",
-                    color: "#ffffff",
-                    marginBottom: "0.5rem",
-                  }}
-                >
-                  {item.title}
-                </h3>
-                <p style={{ color: "rgba(255,255,255,0.6)", fontSize: "0.9rem", lineHeight: 1.7 }}>
-                  {item.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ========= CLEAN PRICING SECTION (NO EXCESSIVE ANIMATIONS) ========= */}
+      {/* ========= CLEAN MODERN PRICING OPTIONS ========= */}
       <section className="section" style={{ background: "#ffffff" }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "3rem" }}>
+          <div style={{ textAlign: "center", marginBottom: "2.5rem" }}>
             <h2
               style={{
-                fontSize: "2rem",
+                fontSize: "1.75rem",
                 fontWeight: 800,
                 color: "var(--stone-900)",
                 letterSpacing: "-0.02em",
               }}
             >
-              Business Subscription Plans
+              Simple Business Pricing
             </h2>
-            <p style={{ color: "var(--muted)", marginTop: "0.5rem" }}>
-              Choose the plan that grows with your business
+            <p style={{ color: "var(--muted)", marginTop: "0.25rem", fontSize: "0.9rem" }}>
+              Choose a plan to grow your business across Durban & SA
             </p>
           </div>
 
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-              gap: "1.5rem",
-              maxWidth: "960px",
-              margin: "0 auto",
-            }}
-          >
-            {PLANS.map((plan) => (
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            {PLANS.filter((p) => p.price > 0).map((plan) => (
               <div
                 key={plan.name}
-                className={`plan-card${plan.popular ? " popular" : ""}`}
-                style={{ position: "relative" }}
+                className={`card flex flex-col justify-between ${plan.popular ? "border-2 border-emerald-600 shadow-md bg-emerald-50/20" : "border border-stone-200"}`}
+                style={{ padding: "1.75rem" }}
               >
-                {plan.badge && (
-                  <div
-                    style={{
-                      position: "absolute",
-                      top: "-12px",
-                      left: "50%",
-                      transform: "translateX(-50%)",
-                      background: plan.popular ? "var(--green-700)" : "#92400e",
-                      color: "#ffffff",
-                      padding: "0.25rem 0.875rem",
-                      borderRadius: "9999px",
-                      fontSize: "0.75rem",
-                      fontWeight: 700,
-                      whiteSpace: "nowrap",
-                    }}
-                  >
-                    {plan.badge}
+                <div>
+                  {plan.badge && (
+                    <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-bold mb-3 ${plan.popular ? "bg-emerald-700 text-white" : "bg-stone-100 text-stone-700"}`}>
+                      {plan.badge}
+                    </span>
+                  )}
+                  <h3 className="font-bold text-lg text-stone-900 mb-1">{plan.name} Plan</h3>
+                  <div className="flex items-baseline gap-1 my-3">
+                    <span className="text-sm font-semibold text-stone-500">R</span>
+                    <span className="text-3.5xl font-extrabold text-stone-900">{plan.price}</span>
+                    <span className="text-xs text-stone-400">/mo</span>
                   </div>
-                )}
 
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "0.75rem",
-                    marginBottom: "1.5rem",
-                  }}
-                >
-                  <div
-                    style={{
-                      width: "2.5rem",
-                      height: "2.5rem",
-                      borderRadius: "0.625rem",
-                      background: plan.popular ? "var(--green-100)" : "var(--cream-100)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      fontSize: "1.25rem",
-                    }}
-                  >
-                    {plan.name === "Basic" ? "🌱" : plan.name === "Intermediate" ? "🌿" : "🏆"}
-                  </div>
-                  <h3
-                    style={{
-                      fontWeight: 700,
-                      fontSize: "1.1rem",
-                      color: "var(--stone-900)",
-                    }}
-                  >
-                    {plan.name}
-                  </h3>
+                  <ul className="space-y-2 text-xs text-stone-600 mb-6">
+                    {plan.features.map((f) => (
+                      <li key={f} className="flex items-center gap-1.5">
+                        <span className="text-emerald-600 font-bold">✓</span>
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-
-                <div style={{ marginBottom: "1.5rem" }}>
-                  <div className="plan-price">
-                    <span className="plan-currency">R</span>
-                    {plan.price}
-                  </div>
-                  <p style={{ color: "var(--muted)", fontSize: "0.875rem", marginTop: "0.25rem" }}>
-                    per month
-                  </p>
-                </div>
-
-                <ul style={{ listStyle: "none", padding: 0, margin: "0 0 2rem" }}>
-                  {plan.features.map((f) => (
-                    <li
-                      key={f}
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "0.5rem",
-                        padding: "0.4rem 0",
-                        fontSize: "0.875rem",
-                        color: "var(--stone-700)",
-                      }}
-                    >
-                      <span style={{ color: "var(--green-600)", fontWeight: 700 }}>✓</span>
-                      {f}
-                    </li>
-                  ))}
-                </ul>
 
                 <Link
                   href="/register"
-                  className={`btn ${plan.popular ? "btn-primary" : "btn-outline"}`}
-                  style={{ width: "100%", justifyContent: "center" }}
+                  className={`btn w-full justify-center text-xs py-2.5 ${plan.popular ? "btn-primary" : "btn-outline"}`}
                 >
-                  Get Started
+                  Choose {plan.name}
                 </Link>
               </div>
             ))}

@@ -2,13 +2,29 @@
 
 import React, { useEffect, useState, Suspense } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
-import { getBusinesses, BusinessResponseDto } from '@/services/businessService';
+import { useSearchParams, useRouter } from 'next/navigation';
+import { searchBusinesses, BusinessResponseDto } from '@/services/businessService';
+import BusinessCard from '@/components/business/BusinessCard';
+
+const POPULAR_TAGS = [
+  "plumbing", "electrical", "repairs", "solar", "braai", "hair", "braids", "mechanics", "towing", "food", "laptops"
+];
+
+const CITIES = ["Durban", "Johannesburg", "Cape Town", "Pretoria", "Bloemfontein"];
 
 function SearchResults() {
   const searchParams = useSearchParams();
-  const query = searchParams.get('q') || '';
-  const categoryFilter = searchParams.get('category') || '';
+  const router = useRouter();
+  const queryParam = searchParams.get('q') || '';
+  const categoryParam = searchParams.get('category') || '';
+  const cityParam = searchParams.get('city') || '';
+
+  const [searchTerm, setSearchTerm] = useState(queryParam);
+  const [selectedCity, setSelectedCity] = useState(cityParam);
+  const [selectedTag, setSelectedTag] = useState('');
+  const [verifiedOnly, setVerifiedOnly] = useState(false);
+  const [minRating, setMinRating] = useState(0);
+  const [sortBy, setSortBy] = useState('recommended');
 
   const [businesses, setBusinesses] = useState<BusinessResponseDto[]>([]);
   const [loading, setLoading] = useState(true);
@@ -17,7 +33,15 @@ function SearchResults() {
     async function loadData() {
       try {
         setLoading(true);
-        const data = await getBusinesses();
+        const data = await searchBusinesses({
+          query: searchTerm,
+          categoryId: categoryParam,
+          city: selectedCity,
+          tag: selectedTag,
+          verifiedOnly: verifiedOnly || undefined,
+          minRating: minRating > 0 ? minRating : undefined,
+          sortBy: sortBy
+        });
         setBusinesses(data);
       } catch (err) {
         console.error("Failed loading businesses", err);
@@ -25,125 +49,210 @@ function SearchResults() {
         setLoading(false);
       }
     }
-    loadData();
-  }, []);
 
-  const filtered = businesses.filter(b => {
-    let matchesQuery = true;
-    if (query) {
-      const q = query.toLowerCase();
-      matchesQuery = 
-        b.name.toLowerCase().includes(q) || 
-        Boolean(b.description?.toLowerCase().includes(q)) ||
-        Boolean(b.city?.toLowerCase().includes(q));
-    }
-    
-    let matchesCategory = true;
-    if (categoryFilter) {
-      const cat = categoryFilter.toLowerCase();
-      matchesCategory = 
-        b.name.toLowerCase().includes(cat) || 
-        Boolean(b.description?.toLowerCase().includes(cat));
-    }
+    const timer = setTimeout(() => {
+      loadData();
+    }, 400);
 
-    return matchesQuery && matchesCategory;
-  });
+    return () => clearTimeout(timer);
+  }, [searchTerm, categoryParam, selectedCity, selectedTag, verifiedOnly, minRating, sortBy]);
+
+  // Update query state when URL parameter changes
+  useEffect(() => {
+    setSearchTerm(queryParam);
+  }, [queryParam]);
+
+  const sorted = businesses; // The backend already sorts it
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    router.push(`/search?q=${encodeURIComponent(searchTerm)}`);
+  };
 
   return (
-    <div className="container py-12">
-      <div className="mb-8 border-b border-border pb-6">
-        <h1 className="text-3xl font-bold text-stone-900 mb-2">
-          Search Results
-        </h1>
-        <p className="text-stone-600">
-          {query && <span>Showing results for "{query}" </span>}
-          {categoryFilter && <span>in category "{categoryFilter}"</span>}
-          {!query && !categoryFilter && <span>Showing all businesses</span>}
-          <span className="font-semibold text-green-700 ml-2">({filtered.length} found)</span>
-        </p>
+    <div className="container max-w-7xl mx-auto px-4 py-8">
+      {/* Search Bar & Header */}
+      <div className="mb-6 bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
+        <form onSubmit={handleSearchSubmit} className="flex flex-col sm:flex-row gap-3">
+          <input
+            type="text"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            placeholder="Smart Search: Type a service, suburb, tag or business name..."
+            className="input flex-1 text-sm py-2.5"
+          />
+          <button type="submit" className="btn btn-primary px-6">
+            Search
+          </button>
+        </form>
+
+        {/* Popular Tags */}
+        <div className="flex flex-wrap items-center gap-2 mt-4 pt-3 border-t border-stone-100 text-xs">
+          <span className="font-bold text-stone-500">Popular Tags:</span>
+          {POPULAR_TAGS.map(tag => (
+            <button
+              key={tag}
+              onClick={() => setSelectedTag(selectedTag === tag ? '' : tag)}
+              className={`px-2.5 py-1 rounded-full text-xs font-semibold transition-all ${
+                selectedTag === tag
+                  ? "bg-emerald-800 text-white"
+                  : "bg-stone-100 text-stone-700 hover:bg-emerald-100 hover:text-emerald-900"
+              }`}
+            >
+              #{tag}
+            </button>
+          ))}
+          {selectedTag && (
+            <button onClick={() => setSelectedTag('')} className="text-red-600 font-bold underline ml-1">
+              Clear Tag
+            </button>
+          )}
+        </div>
       </div>
 
-      {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {Array(6).fill(0).map((_, i) => (
-            <div key={i} className="skeleton h-[280px] rounded-2xl shadow-sm border border-border" />
-          ))}
-        </div>
-      ) : filtered.length === 0 ? (
-        <div className="text-center py-24 px-4 bg-white rounded-3xl border border-border shadow-sm">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-stone-100 text-stone-400 rounded-full mb-4">
-            <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+        {/* Filters Sidebar */}
+        <div className="lg:col-span-1 bg-white p-5 rounded-2xl border border-stone-200 shadow-sm h-fit space-y-5">
+          <div className="flex items-center justify-between border-b border-stone-100 pb-3">
+            <h3 className="font-bold text-stone-900 text-base">Filter Results</h3>
+            <button
+              onClick={() => {
+                setSearchTerm('');
+                setSelectedCity('');
+                setSelectedTag('');
+                setVerifiedOnly(false);
+                setMinRating(0);
+                setSortBy('recommended');
+              }}
+              className="text-xs text-emerald-700 hover:underline font-semibold"
+            >
+              Reset All
+            </button>
           </div>
-          <h2 className="text-2xl font-bold text-stone-900 mb-2">No matches found</h2>
-          <p className="text-stone-500 mb-6">Try adjusting your search terms or filters.</p>
-          <Link href="/businesses" className="btn btn-outline">
-            View All Businesses
-          </Link>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filtered.map((b: any) => (
-            <div key={b.id} className={`card card-hover flex flex-col h-full bg-white relative overflow-hidden group ${b.isFeatured ? 'ring-2 ring-green-500 ring-offset-2' : ''}`}>
-              {b.isFeatured && (
-                <div className="absolute top-0 right-0 bg-gradient-to-r from-amber-400 to-orange-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg shadow-sm z-10">
-                  FEATURED
-                </div>
-              )}
-              
-              <div className="flex-grow">
-                <h3 className="text-xl font-bold text-stone-900 group-hover:text-green-700 transition-colors line-clamp-1 mb-1">{b.name}</h3>
-                
-                <div className="flex flex-wrap gap-2 mb-3 mt-2">
-                  {b.isVerified && (
-                    <span className="badge bg-green-50 text-green-700 border border-green-200">
-                      <svg className="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                      </svg>
-                      Verified
-                    </span>
-                  )}
-                  <span className="badge badge-gray">★ {b.rating > 0 ? b.rating.toFixed(1) : 'New'}</span>
-                </div>
 
-                <p className="text-stone-600 text-sm line-clamp-3 mb-4">
-                  {b.description || 'A proudly South African local business enterprise.'}
-                </p>
-                
-                <div className="flex items-center gap-1.5 text-stone-500 text-sm mt-auto">
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
-                  {[b.city, b.province].filter(Boolean).join(', ') || 'South Africa'}
-                </div>
-              </div>
-              
-              <div className="mt-4 pt-4 border-t border-stone-100">
-                <Link href={`/business/${b.id}`} className="btn w-full bg-stone-50 hover:bg-green-50 text-green-800 border border-stone-200 hover:border-green-200">
-                  View Profile
-                </Link>
-              </div>
+          {/* City Selector */}
+          <div>
+            <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">
+              City / Location
+            </label>
+            <select
+              value={selectedCity}
+              onChange={(e) => setSelectedCity(e.target.value)}
+              className="input text-xs py-2"
+            >
+              <option value="">All Cities (Nationwide)</option>
+              {CITIES.map(c => (
+                <option key={c} value={c}>{c}</option>
+              ))}
+            </select>
+          </div>
+
+          {/* Sort By */}
+          <div>
+            <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">
+              Sort By
+            </label>
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="input text-xs py-2"
+            >
+              <option value="recommended">Featured & Recommended</option>
+              <option value="rating">Highest Rated ★</option>
+              <option value="name">Alphabetical (A-Z)</option>
+            </select>
+          </div>
+
+          {/* Rating Filter */}
+          <div>
+            <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">
+              Minimum Rating
+            </label>
+            <div className="flex gap-1.5">
+              {[0, 4, 4.5].map(r => (
+                <button
+                  key={r}
+                  onClick={() => setMinRating(r)}
+                  className={`flex-1 py-1.5 rounded text-xs font-bold border ${
+                    minRating === r
+                      ? "bg-emerald-800 text-white border-emerald-800"
+                      : "bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100"
+                  }`}
+                >
+                  {r === 0 ? "Any" : `${r}★+`}
+                </button>
+              ))}
             </div>
-          ))}
+          </div>
+
+          {/* Verified Toggle */}
+          <div className="pt-2 border-t border-stone-100">
+            <label className="flex items-center gap-2 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={verifiedOnly}
+                onChange={(e) => setVerifiedOnly(e.target.checked)}
+                className="rounded text-emerald-600 focus:ring-emerald-500 h-4 w-4"
+              />
+              <span className="text-xs font-semibold text-stone-800">Verified Businesses Only</span>
+            </label>
+          </div>
         </div>
-      )}
+
+        {/* Search Results List */}
+        <div className="lg:col-span-3">
+          <div className="flex items-center justify-between mb-4">
+            <p className="text-xs sm:text-sm text-stone-600">
+              Found <strong className="text-emerald-800 font-bold">{sorted.length}</strong> business listings
+            </p>
+          </div>
+
+          {loading ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {Array(6).fill(0).map((_, i) => (
+                <div key={i} className="skeleton h-[280px] rounded-2xl border border-stone-200" />
+              ))}
+            </div>
+          ) : sorted.length === 0 ? (
+            <div className="text-center py-20 px-4 bg-white rounded-2xl border border-stone-200 shadow-sm">
+              <div className="inline-flex items-center justify-center w-14 h-14 bg-stone-100 text-stone-400 rounded-full mb-3 text-2xl">
+                🔍
+              </div>
+              <h2 className="text-xl font-bold text-stone-900 mb-2">No matching businesses found</h2>
+              <p className="text-xs text-stone-500 mb-5 max-w-sm mx-auto">
+                Try searching for broader keywords, clearing tags, or selecting a different city.
+              </p>
+              <button
+                onClick={() => {
+                  setSearchTerm('');
+                  setSelectedCity('');
+                  setSelectedTag('');
+                  setVerifiedOnly(false);
+                }}
+                className="btn btn-outline btn-sm font-bold text-xs"
+              >
+                Clear All Filters
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {sorted.map((b: any) => (
+                <BusinessCard key={b.id} business={b} showFeaturedBadge={true} />
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   );
 }
 
 export default function SearchPage() {
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen bg-stone-50">
       <Suspense fallback={
         <div className="container py-24 text-center">
           <div className="inline-block skeleton h-8 w-64 rounded mb-8"></div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {Array(6).fill(0).map((_, i) => (
-              <div key={i} className="skeleton h-[280px] rounded-2xl shadow-sm border border-border" />
-            ))}
-          </div>
         </div>
       }>
         <SearchResults />

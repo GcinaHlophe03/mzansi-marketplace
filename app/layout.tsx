@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
+import { CartProvider } from "@/context/CartContext";
+import CartDrawer from "@/components/cart/CartDrawer";
+import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import Navbar from "@/components/layout/Navbar/Navbar";
+import LocationBanner from "@/components/LocationBanner";
 import Link from "next/link";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -10,9 +14,9 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "MzansiMarketplace | Discover Local South African Businesses",
   description:
-    "Find and support trusted local businesses across South Africa. Book services, buy products, and connect with your community.",
+    "Find and support trusted local businesses across South Africa. Book services, buy products, and connect with your community in Durban, Johannesburg, Cape Town and beyond.",
   keywords:
-    "South Africa, local businesses, marketplace, services, Mzansi, marketplace",
+    "South Africa, local businesses, marketplace, services, Durban plumbers, Joburg electricians, Cape Town restaurants",
 };
 
 export default function RootLayout({
@@ -22,9 +26,13 @@ export default function RootLayout({
     <html lang="en" className={inter.className}>
       <body>
         <AuthProvider>
-          <Navbar />
-          <div style={{ minHeight: "100vh" }}>{children}</div>
-          <footer
+          <CartProvider>
+            <LocationBanner />
+            <Navbar />
+            <div style={{ minHeight: "100vh" }}>{children}</div>
+            <CartDrawer />
+            <WhatsAppButton />
+            <footer
             style={{
               background: "var(--green-950)",
               color: "rgba(255,255,255,0.7)",
@@ -53,10 +61,18 @@ export default function RootLayout({
                   >
                     🌿 MzansiMarketplace
                   </div>
-                  <p style={{ fontSize: "0.875rem", lineHeight: "1.7" }}>
+                  <p style={{ fontSize: "0.875rem", lineHeight: "1.7", marginBottom: "1rem" }}>
                     South Africa&apos;s trusted local business marketplace.
-                    Connecting communities, one business at a time.
+                    Connecting communities, one business at a time across Durban, Joburg, Cape Town & nationwide.
                   </p>
+                  <a
+                    href="https://wa.me/27800000000?text=Hi%20MzansiMarketplace%20Support,%20I%20need%20assistance"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition-all"
+                  >
+                    💬 WhatsApp Support
+                  </a>
                 </div>
 
                 <div>
@@ -68,19 +84,25 @@ export default function RootLayout({
                       fontSize: "0.9rem",
                     }}
                   >
-                    Explore
+                    Explore Local
                   </h4>
                   <div
                     style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}
                   >
+                    <Link href="/kwazulunatal/durban/plumbing" style={{ color: "rgba(255,255,255,0.6)", textDecoration: "none", fontSize: "0.875rem" }}>
+                      Plumbers in Durban
+                    </Link>
+                    <Link href="/gauteng/johannesburg/automotive" style={{ color: "rgba(255,255,255,0.6)", textDecoration: "none", fontSize: "0.875rem" }}>
+                      Mechanics in Johannesburg
+                    </Link>
+                    <Link href="/westerncape/capetown/food" style={{ color: "rgba(255,255,255,0.6)", textDecoration: "none", fontSize: "0.875rem" }}>
+                      Food in Cape Town
+                    </Link>
                     <Link href="/businesses" style={{ color: "rgba(255,255,255,0.6)", textDecoration: "none", fontSize: "0.875rem" }}>
-                      Browse Businesses
+                      All Businesses
                     </Link>
                     <Link href="/categories" style={{ color: "rgba(255,255,255,0.6)", textDecoration: "none", fontSize: "0.875rem" }}>
-                      Categories
-                    </Link>
-                    <Link href="/featured" style={{ color: "rgba(255,255,255,0.6)", textDecoration: "none", fontSize: "0.875rem" }}>
-                      Featured Spots
+                      Browse All Categories
                     </Link>
                   </div>
                 </div>
@@ -105,6 +127,9 @@ export default function RootLayout({
                     <Link href="/dashboard" style={{ color: "rgba(255,255,255,0.6)", textDecoration: "none", fontSize: "0.875rem" }}>
                       Vendor Dashboard
                     </Link>
+                    <Link href="/dashboard/billing" style={{ color: "rgba(255,255,255,0.6)", textDecoration: "none", fontSize: "0.875rem" }}>
+                      Pricing & Subscription Plans
+                    </Link>
                   </div>
                 </div>
 
@@ -117,7 +142,7 @@ export default function RootLayout({
                       fontSize: "0.9rem",
                     }}
                   >
-                    Legal & Policy
+                    Legal & Support
                   </h4>
                   <div
                     style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}
@@ -128,6 +153,14 @@ export default function RootLayout({
                     <Link href="/privacy" style={{ color: "rgba(255,255,255,0.6)", textDecoration: "none", fontSize: "0.875rem" }}>
                       Privacy Policy (POPIA)
                     </Link>
+                    <a
+                      href="https://wa.me/27800000000"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ color: "rgba(255,255,255,0.6)", textDecoration: "none", fontSize: "0.875rem" }}
+                    >
+                      Help & Support Center
+                    </a>
                   </div>
                 </div>
               </div>
@@ -148,8 +181,9 @@ export default function RootLayout({
               </div>
             </div>
           </footer>
-        </AuthProvider>
-      </body>
+        </CartProvider>
+      </AuthProvider>
+    </body>
     </html>
   );
 }

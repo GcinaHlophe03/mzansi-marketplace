@@ -50,6 +50,10 @@ export default function MessagesPage() {
       }
     }
     loadMessages();
+
+    // Auto-poll for new messages every 3 seconds
+    const interval = setInterval(loadMessages, 3000);
+    return () => clearInterval(interval);
   }, [activeConv]);
 
   async function handleSend(e: React.FormEvent) {

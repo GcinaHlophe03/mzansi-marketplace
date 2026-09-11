@@ -34,3 +34,13 @@ export async function updateTracking(orderId: string, data: {
 export async function getTrackingStatus(orderId: string, token: string) {
   return apiClient<any>(`/OrderTracking/${orderId}`, {}, token);
 }
+
+export async function createOrder(data: {
+  businessId: string;
+  items: { productId: string; quantity: number }[];
+}, token?: string) {
+  return apiClient<any>('/Order', {
+    method: 'POST',
+    body: JSON.stringify(data),
+  }, token);
+}

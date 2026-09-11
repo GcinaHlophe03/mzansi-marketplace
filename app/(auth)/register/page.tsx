@@ -14,6 +14,7 @@ export default function RegisterPage() {
     username: "",
     email: "",
     password: "",
+    recoveryCellNumber: "",
     role: "User" as "User" | "BusinessOwner",
   });
 
@@ -81,6 +82,18 @@ export default function RegisterPage() {
               value={form.email}
               onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))}
               required
+            />
+          </div>
+
+          <div>
+            <label className="label" htmlFor="recoveryCell">Recovery Cell Number (2FA Backup)</label>
+            <input
+              id="recoveryCell"
+              className="input bg-cream-50"
+              type="tel"
+              placeholder="+27 82 123 4567"
+              value={form.recoveryCellNumber}
+              onChange={(e) => setForm((prev) => ({ ...prev, recoveryCellNumber: e.target.value }))}
             />
           </div>
 

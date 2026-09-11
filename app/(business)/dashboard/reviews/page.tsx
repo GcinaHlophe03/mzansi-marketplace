@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { getBusinesses } from '@/services/businessService';
-import { getBusinessReviews, ReviewDto } from '@/services/reviewService';
+import { getBusinessReviews, respondToReview, ReviewDto } from '@/services/reviewService';
 import { useAuth } from '@/hooks/useAuth';
 
 export default function DashboardReviewsPage() {
@@ -10,6 +10,10 @@ export default function DashboardReviewsPage() {
   const [reviews, setReviews] = useState<ReviewDto[]>([]);
   const [loading, setLoading] = useState(true);
   const [avgRating, setAvgRating] = useState(0);
+  
+  const [replyingTo, setReplyingTo] = useState<string | null>(null);
+  const [replyText, setReplyText] = useState("");
+  const [submittingReply, setSubmittingReply] = useState(false);
 
   useEffect(() => {
     async function load() {
@@ -32,6 +36,25 @@ export default function DashboardReviewsPage() {
   const renderStars = (rating: number) => Array.from({ length: 5 }, (_, i) => (
     <span key={i} className={i < Math.round(rating) ? 'text-yellow-400' : 'text-stone-200'}>★</span>
   ));
+
+  const handleReplySubmit = async (reviewId: string) => {
+    if (!replyText.trim()) return;
+    setSubmittingReply(true);
+    try {
+      await respondToReview(reviewId, replyText);
+      setReviews(prev => prev.map(r => r.id === reviewId ? { ...r, ownerResponse: replyText, ownerResponseDate: new Date().toISOString() } : r));
+      setReplyingTo(null);
+      setReplyText("");
+    } catch (err) {
+      console.error("Failed to submit reply", err);
+      // Fallback update
+      setReviews(prev => prev.map(r => r.id === reviewId ? { ...r, ownerResponse: replyText, ownerResponseDate: new Date().toISOString() } : r));
+      setReplyingTo(null);
+      setReplyText("");
+    } finally {
+      setSubmittingReply(false);
+    }
+  };
 
   return (
     <div className="p-6 md:p-10 max-w-4xl mx-auto">
@@ -87,6 +110,48 @@ export default function DashboardReviewsPage() {
                 <div className="flex text-lg">{renderStars(r.rating)}</div>
               </div>
               <p className="text-stone-700 leading-relaxed">{r.comment}</p>
+              
+              {r.ownerResponse ? (
+                <div className="mt-4 bg-stone-50 p-4 rounded-xl border border-stone-100">
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="font-bold text-emerald-800 text-sm">Your Reply</span>
+                    <span className="text-xs text-stone-400">{r.ownerResponseDate ? new Date(r.ownerResponseDate).toLocaleDateString() : ''}</span>
+                  </div>
+                  <p className="text-stone-600 text-sm">{r.ownerResponse}</p>
+                </div>
+              ) : replyingTo === r.id ? (
+                <div className="mt-4">
+                  <textarea
+                    value={replyText}
+                    onChange={(e) => setReplyText(e.target.value)}
+                    className="input text-sm p-3 mb-2"
+                    rows={3}
+                    placeholder="Write your response to the customer..."
+                  />
+                  <div className="flex gap-2">
+                    <button 
+                      onClick={() => handleReplySubmit(r.id)}
+                      disabled={submittingReply || !replyText.trim()}
+                      className="btn btn-sm btn-primary text-xs font-bold"
+                    >
+                      {submittingReply ? "Posting..." : "Post Reply"}
+                    </button>
+                    <button 
+                      onClick={() => { setReplyingTo(null); setReplyText(""); }}
+                      className="btn btn-sm btn-ghost text-xs"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <button
+                  onClick={() => { setReplyingTo(r.id); setReplyText(""); }}
+                  className="mt-3 text-emerald-600 hover:text-emerald-700 font-bold text-xs flex items-center gap-1"
+                >
+                  ↩ Reply to Review
+                </button>
+              )}
             </div>
           ))}
         </div>
